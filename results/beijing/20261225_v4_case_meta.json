@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-25",
+  "seed": 42,
+  "station": "Wanshouxigong",
+  "start": 5291,
+  "end": 5303,
+  "w0": 5279,
+  "w1": 5327,
+  "time_first": "2016-12-18T18",
+  "time_last": "2016-12-20T17",
+  "masked_hours": 12,
+  "max_true": 554.0,
+  "masked_max_true": 285.0,
+  "max_model_masked": {
+    "Linear": 321.08,
+    "ImputeFormer": 192.3,
+    "SAITS_Vanilla": 208.57,
+    "SAITS_+C1+C2": 256.36,
+    "SAITS_+C1+C2+C3": 272.42,
+    "iTransformer_Vanilla": 249.82
+  }
+}

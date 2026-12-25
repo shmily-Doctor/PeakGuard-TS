@@ -1,0 +1,525 @@
+{
+  "date": "2026-12-23",
+  "cs_peak_plug_sha256": "6c4afadf5030055f20e5660fe99fe7b82f44ffc4938d91ab81b79a72df769f72",
+  "cs_peak_plug_mtime": "2026-12-22 19:07:08",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "pypots": "2.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "alpha_grid": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "selected_alphas": {
+    "BeijingAir_SAITS": {
+      "alpha_star": 0.1,
+      "reason": "fallback_min_alpha_0.1"
+    },
+    "BeijingAir_iTransformer": {
+      "alpha_star": 0.1,
+      "reason": "fallback_min_alpha_0.1"
+    },
+    "Electricity_SAITS": {
+      "alpha_star": 0.1,
+      "reason": "fallback_min_alpha_0.1"
+    },
+    "Electricity_iTransformer": {
+      "alpha_star": 0.1,
+      "reason": "fallback_min_alpha_0.1"
+    }
+  },
+  "total_runtime_sec": 767.08,
+  "train_logs": {
+    "BeijingAir_SAITS_Vanilla_s42": {
+      "elapsed_sec": 10.21,
+      "best_epoch": 50,
+      "best_loss": 0.13462
+    },
+    "BeijingAir_SAITS_C1_s42": {
+      "elapsed_sec": 9.26,
+      "best_epoch": 46,
+      "best_loss": 0.13504
+    },
+    "BeijingAir_SAITS_C1C2_s42": {
+      "elapsed_sec": 9.39,
+      "best_epoch": 48,
+      "best_loss": 0.13925
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.1_s42": {
+      "elapsed_sec": 9.77,
+      "best_epoch": 50,
+      "best_loss": 0.1394
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.25_s42": {
+      "elapsed_sec": 9.83,
+      "best_epoch": 48,
+      "best_loss": 0.13927
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.5_s42": {
+      "elapsed_sec": 11.04,
+      "best_epoch": 50,
+      "best_loss": 0.13897
+    },
+    "BeijingAir_SAITS_C1C2C3_a1.0_s42": {
+      "elapsed_sec": 10.68,
+      "best_epoch": 48,
+      "best_loss": 0.13834
+    },
+    "BeijingAir_SAITS_Vanilla_s123": {
+      "elapsed_sec": 9.54,
+      "best_epoch": 49,
+      "best_loss": 0.1334
+    },
+    "BeijingAir_SAITS_C1_s123": {
+      "elapsed_sec": 9.61,
+      "best_epoch": 49,
+      "best_loss": 0.13812
+    },
+    "BeijingAir_SAITS_C1C2_s123": {
+      "elapsed_sec": 11.08,
+      "best_epoch": 49,
+      "best_loss": 0.1368
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.1_s123": {
+      "elapsed_sec": 10.47,
+      "best_epoch": 50,
+      "best_loss": 0.13677
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.25_s123": {
+      "elapsed_sec": 9.99,
+      "best_epoch": 49,
+      "best_loss": 0.137
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.5_s123": {
+      "elapsed_sec": 9.9,
+      "best_epoch": 50,
+      "best_loss": 0.13829
+    },
+    "BeijingAir_SAITS_C1C2C3_a1.0_s123": {
+      "elapsed_sec": 10.15,
+      "best_epoch": 49,
+      "best_loss": 0.13735
+    },
+    "BeijingAir_SAITS_Vanilla_s2024": {
+      "elapsed_sec": 8.75,
+      "best_epoch": 49,
+      "best_loss": 0.12618
+    },
+    "BeijingAir_SAITS_C1_s2024": {
+      "elapsed_sec": 8.3,
+      "best_epoch": 48,
+      "best_loss": 0.13337
+    },
+    "BeijingAir_SAITS_C1C2_s2024": {
+      "elapsed_sec": 9.95,
+      "best_epoch": 48,
+      "best_loss": 0.1343
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.1_s2024": {
+      "elapsed_sec": 10.86,
+      "best_epoch": 48,
+      "best_loss": 0.13367
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.25_s2024": {
+      "elapsed_sec": 10.72,
+      "best_epoch": 46,
+      "best_loss": 0.13464
+    },
+    "BeijingAir_SAITS_C1C2C3_a0.5_s2024": {
+      "elapsed_sec": 10.15,
+      "best_epoch": 50,
+      "best_loss": 0.13332
+    },
+    "BeijingAir_SAITS_C1C2C3_a1.0_s2024": {
+      "elapsed_sec": 10.58,
+      "best_epoch": 50,
+      "best_loss": 0.13255
+    },
+    "BeijingAir_SAITS_C1C3_a0.1_s42": {
+      "elapsed_sec": 9.32,
+      "best_epoch": 46,
+      "best_loss": 0.13498
+    },
+    "BeijingAir_SAITS_C1C3_a0.1_s123": {
+      "elapsed_sec": 9.08,
+      "best_epoch": 49,
+      "best_loss": 0.13693
+    },
+    "BeijingAir_SAITS_C1C3_a0.1_s2024": {
+      "elapsed_sec": 9.1,
+      "best_epoch": 47,
+      "best_loss": 0.13351
+    },
+    "BeijingAir_iTransformer_Vanilla_s42": {
+      "elapsed_sec": 12.0,
+      "best_epoch": 42,
+      "best_loss": 0.14739
+    },
+    "BeijingAir_iTransformer_C1_s42": {
+      "elapsed_sec": 11.66,
+      "best_epoch": 47,
+      "best_loss": 0.16933
+    },
+    "BeijingAir_iTransformer_C1C2_s42": {
+      "elapsed_sec": 12.92,
+      "best_epoch": 47,
+      "best_loss": 0.17073
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.1_s42": {
+      "elapsed_sec": 13.38,
+      "best_epoch": 47,
+      "best_loss": 0.17046
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.25_s42": {
+      "elapsed_sec": 13.53,
+      "best_epoch": 47,
+      "best_loss": 0.1698
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.5_s42": {
+      "elapsed_sec": 13.48,
+      "best_epoch": 47,
+      "best_loss": 0.16931
+    },
+    "BeijingAir_iTransformer_C1C2C3_a1.0_s42": {
+      "elapsed_sec": 13.4,
+      "best_epoch": 47,
+      "best_loss": 0.16911
+    },
+    "BeijingAir_iTransformer_Vanilla_s123": {
+      "elapsed_sec": 12.06,
+      "best_epoch": 48,
+      "best_loss": 0.14833
+    },
+    "BeijingAir_iTransformer_C1_s123": {
+      "elapsed_sec": 11.85,
+      "best_epoch": 46,
+      "best_loss": 0.17732
+    },
+    "BeijingAir_iTransformer_C1C2_s123": {
+      "elapsed_sec": 13.08,
+      "best_epoch": 50,
+      "best_loss": 0.17567
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.1_s123": {
+      "elapsed_sec": 13.24,
+      "best_epoch": 50,
+      "best_loss": 0.17546
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.25_s123": {
+      "elapsed_sec": 13.37,
+      "best_epoch": 50,
+      "best_loss": 0.17538
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.5_s123": {
+      "elapsed_sec": 13.46,
+      "best_epoch": 50,
+      "best_loss": 0.17481
+    },
+    "BeijingAir_iTransformer_C1C2C3_a1.0_s123": {
+      "elapsed_sec": 14.19,
+      "best_epoch": 49,
+      "best_loss": 0.17348
+    },
+    "BeijingAir_iTransformer_Vanilla_s2024": {
+      "elapsed_sec": 14.01,
+      "best_epoch": 49,
+      "best_loss": 0.1414
+    },
+    "BeijingAir_iTransformer_C1_s2024": {
+      "elapsed_sec": 13.63,
+      "best_epoch": 48,
+      "best_loss": 0.15752
+    },
+    "BeijingAir_iTransformer_C1C2_s2024": {
+      "elapsed_sec": 14.89,
+      "best_epoch": 49,
+      "best_loss": 0.15575
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.1_s2024": {
+      "elapsed_sec": 16.01,
+      "best_epoch": 49,
+      "best_loss": 0.15554
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.25_s2024": {
+      "elapsed_sec": 15.57,
+      "best_epoch": 49,
+      "best_loss": 0.15537
+    },
+    "BeijingAir_iTransformer_C1C2C3_a0.5_s2024": {
+      "elapsed_sec": 15.4,
+      "best_epoch": 49,
+      "best_loss": 0.15502
+    },
+    "BeijingAir_iTransformer_C1C2C3_a1.0_s2024": {
+      "elapsed_sec": 15.56,
+      "best_epoch": 48,
+      "best_loss": 0.15474
+    },
+    "BeijingAir_iTransformer_C1C3_a0.1_s42": {
+      "elapsed_sec": 14.28,
+      "best_epoch": 47,
+      "best_loss": 0.16925
+    },
+    "BeijingAir_iTransformer_C1C3_a0.1_s123": {
+      "elapsed_sec": 14.01,
+      "best_epoch": 50,
+      "best_loss": 0.17646
+    },
+    "BeijingAir_iTransformer_C1C3_a0.1_s2024": {
+      "elapsed_sec": 14.29,
+      "best_epoch": 48,
+      "best_loss": 0.15705
+    },
+    "Electricity_SAITS_Vanilla_s42": {
+      "elapsed_sec": 2.54,
+      "best_epoch": 7,
+      "best_loss": 0.36121
+    },
+    "Electricity_SAITS_C1_s42": {
+      "elapsed_sec": 2.29,
+      "best_epoch": 7,
+      "best_loss": 0.35845
+    },
+    "Electricity_SAITS_C1C2_s42": {
+      "elapsed_sec": 2.7,
+      "best_epoch": 7,
+      "best_loss": 0.39178
+    },
+    "Electricity_SAITS_C1C2C3_a0.1_s42": {
+      "elapsed_sec": 2.74,
+      "best_epoch": 7,
+      "best_loss": 0.39019
+    },
+    "Electricity_SAITS_C1C2C3_a0.25_s42": {
+      "elapsed_sec": 2.74,
+      "best_epoch": 7,
+      "best_loss": 0.39055
+    },
+    "Electricity_SAITS_C1C2C3_a0.5_s42": {
+      "elapsed_sec": 2.73,
+      "best_epoch": 7,
+      "best_loss": 0.39029
+    },
+    "Electricity_SAITS_C1C2C3_a1.0_s42": {
+      "elapsed_sec": 2.76,
+      "best_epoch": 7,
+      "best_loss": 0.38686
+    },
+    "Electricity_SAITS_Vanilla_s123": {
+      "elapsed_sec": 2.53,
+      "best_epoch": 9,
+      "best_loss": 0.38283
+    },
+    "Electricity_SAITS_C1_s123": {
+      "elapsed_sec": 2.35,
+      "best_epoch": 7,
+      "best_loss": 0.38257
+    },
+    "Electricity_SAITS_C1C2_s123": {
+      "elapsed_sec": 3.35,
+      "best_epoch": 11,
+      "best_loss": 0.37079
+    },
+    "Electricity_SAITS_C1C2C3_a0.1_s123": {
+      "elapsed_sec": 3.45,
+      "best_epoch": 11,
+      "best_loss": 0.36959
+    },
+    "Electricity_SAITS_C1C2C3_a0.25_s123": {
+      "elapsed_sec": 3.54,
+      "best_epoch": 11,
+      "best_loss": 0.3701
+    },
+    "Electricity_SAITS_C1C2C3_a0.5_s123": {
+      "elapsed_sec": 3.42,
+      "best_epoch": 11,
+      "best_loss": 0.37019
+    },
+    "Electricity_SAITS_C1C2C3_a1.0_s123": {
+      "elapsed_sec": 3.82,
+      "best_epoch": 11,
+      "best_loss": 0.36946
+    },
+    "Electricity_SAITS_Vanilla_s2024": {
+      "elapsed_sec": 2.43,
+      "best_epoch": 8,
+      "best_loss": 0.34867
+    },
+    "Electricity_SAITS_C1_s2024": {
+      "elapsed_sec": 2.09,
+      "best_epoch": 5,
+      "best_loss": 0.38009
+    },
+    "Electricity_SAITS_C1C2_s2024": {
+      "elapsed_sec": 4.14,
+      "best_epoch": 16,
+      "best_loss": 0.36689
+    },
+    "Electricity_SAITS_C1C2C3_a0.1_s2024": {
+      "elapsed_sec": 4.15,
+      "best_epoch": 16,
+      "best_loss": 0.36621
+    },
+    "Electricity_SAITS_C1C2C3_a0.25_s2024": {
+      "elapsed_sec": 4.18,
+      "best_epoch": 16,
+      "best_loss": 0.36717
+    },
+    "Electricity_SAITS_C1C2C3_a0.5_s2024": {
+      "elapsed_sec": 5.15,
+      "best_epoch": 23,
+      "best_loss": 0.36667
+    },
+    "Electricity_SAITS_C1C2C3_a1.0_s2024": {
+      "elapsed_sec": 5.38,
+      "best_epoch": 24,
+      "best_loss": 0.36762
+    },
+    "Electricity_SAITS_C1C3_a0.1_s42": {
+      "elapsed_sec": 2.42,
+      "best_epoch": 7,
+      "best_loss": 0.35846
+    },
+    "Electricity_SAITS_C1C3_a0.1_s123": {
+      "elapsed_sec": 2.32,
+      "best_epoch": 7,
+      "best_loss": 0.38194
+    },
+    "Electricity_SAITS_C1C3_a0.1_s2024": {
+      "elapsed_sec": 2.09,
+      "best_epoch": 5,
+      "best_loss": 0.37965
+    },
+    "Electricity_iTransformer_Vanilla_s42": {
+      "elapsed_sec": 2.5,
+      "best_epoch": 20,
+      "best_loss": 0.40191
+    },
+    "Electricity_iTransformer_C1_s42": {
+      "elapsed_sec": 2.06,
+      "best_epoch": 13,
+      "best_loss": 0.49274
+    },
+    "Electricity_iTransformer_C1C2_s42": {
+      "elapsed_sec": 2.41,
+      "best_epoch": 11,
+      "best_loss": 0.45614
+    },
+    "Electricity_iTransformer_C1C2C3_a0.1_s42": {
+      "elapsed_sec": 2.56,
+      "best_epoch": 11,
+      "best_loss": 0.45658
+    },
+    "Electricity_iTransformer_C1C2C3_a0.25_s42": {
+      "elapsed_sec": 2.55,
+      "best_epoch": 11,
+      "best_loss": 0.45739
+    },
+    "Electricity_iTransformer_C1C2C3_a0.5_s42": {
+      "elapsed_sec": 2.55,
+      "best_epoch": 11,
+      "best_loss": 0.45967
+    },
+    "Electricity_iTransformer_C1C2C3_a1.0_s42": {
+      "elapsed_sec": 2.55,
+      "best_epoch": 11,
+      "best_loss": 0.46576
+    },
+    "Electricity_iTransformer_Vanilla_s123": {
+      "elapsed_sec": 3.87,
+      "best_epoch": 37,
+      "best_loss": 0.31231
+    },
+    "Electricity_iTransformer_C1_s123": {
+      "elapsed_sec": 2.13,
+      "best_epoch": 14,
+      "best_loss": 0.50281
+    },
+    "Electricity_iTransformer_C1C2_s123": {
+      "elapsed_sec": 2.85,
+      "best_epoch": 14,
+      "best_loss": 0.46903
+    },
+    "Electricity_iTransformer_C1C2C3_a0.1_s123": {
+      "elapsed_sec": 2.73,
+      "best_epoch": 14,
+      "best_loss": 0.47215
+    },
+    "Electricity_iTransformer_C1C2C3_a0.25_s123": {
+      "elapsed_sec": 2.74,
+      "best_epoch": 14,
+      "best_loss": 0.4752
+    },
+    "Electricity_iTransformer_C1C2C3_a0.5_s123": {
+      "elapsed_sec": 2.65,
+      "best_epoch": 14,
+      "best_loss": 0.48039
+    },
+    "Electricity_iTransformer_C1C2C3_a1.0_s123": {
+      "elapsed_sec": 2.69,
+      "best_epoch": 14,
+      "best_loss": 0.48991
+    },
+    "Electricity_iTransformer_Vanilla_s2024": {
+      "elapsed_sec": 2.79,
+      "best_epoch": 26,
+      "best_loss": 0.39554
+    },
+    "Electricity_iTransformer_C1_s2024": {
+      "elapsed_sec": 1.42,
+      "best_epoch": 7,
+      "best_loss": 0.48404
+    },
+    "Electricity_iTransformer_C1C2_s2024": {
+      "elapsed_sec": 1.86,
+      "best_epoch": 7,
+      "best_loss": 0.45968
+    },
+    "Electricity_iTransformer_C1C2C3_a0.1_s2024": {
+      "elapsed_sec": 1.9,
+      "best_epoch": 7,
+      "best_loss": 0.46002
+    },
+    "Electricity_iTransformer_C1C2C3_a0.25_s2024": {
+      "elapsed_sec": 1.92,
+      "best_epoch": 7,
+      "best_loss": 0.46024
+    },
+    "Electricity_iTransformer_C1C2C3_a0.5_s2024": {
+      "elapsed_sec": 1.9,
+      "best_epoch": 7,
+      "best_loss": 0.46153
+    },
+    "Electricity_iTransformer_C1C2C3_a1.0_s2024": {
+      "elapsed_sec": 1.93,
+      "best_epoch": 7,
+      "best_loss": 0.4629
+    },
+    "Electricity_iTransformer_C1C3_a0.1_s42": {
+      "elapsed_sec": 1.84,
+      "best_epoch": 11,
+      "best_loss": 0.49377
+    },
+    "Electricity_iTransformer_C1C3_a0.1_s123": {
+      "elapsed_sec": 2.09,
+      "best_epoch": 14,
+      "best_loss": 0.504
+    },
+    "Electricity_iTransformer_C1C3_a0.1_s2024": {
+      "elapsed_sec": 1.49,
+      "best_epoch": 7,
+      "best_loss": 0.48461
+    }
+  }
+}

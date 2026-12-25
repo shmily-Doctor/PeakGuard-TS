@@ -1,0 +1,76 @@
+{
+  "dataset": "BeijingAir",
+  "total_hours": 35064,
+  "n_stations": 12,
+  "n_features_per_station": 11,
+  "stations": [
+    "Aotizhongxin",
+    "Changping",
+    "Dingling",
+    "Dongsi",
+    "Guanyuan",
+    "Gucheng",
+    "Huairou",
+    "Nongzhanguan",
+    "Shunyi",
+    "Tiantan",
+    "Wanliu",
+    "Wanshouxigong"
+  ],
+  "features": [
+    "PM2.5",
+    "PM10",
+    "SO2",
+    "NO2",
+    "CO",
+    "O3",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "WSPM"
+  ],
+  "split_indices": {
+    "train": [
+      0,
+      24544
+    ],
+    "val": [
+      24544,
+      28051
+    ],
+    "test": [
+      28051,
+      35064
+    ]
+  },
+  "split_time_ranges": {
+    "train": [
+      "2013-03-01T00:00:00.000000",
+      "2015-12-18T15:00:00.000000"
+    ],
+    "val": [
+      "2015-12-18T16:00:00.000000",
+      "2016-05-12T18:00:00.000000"
+    ],
+    "test": [
+      "2016-05-12T19:00:00.000000",
+      "2017-02-28T23:00:00.000000"
+    ]
+  },
+  "natural_missing_rate_pm25": {
+    "train": 0.02091,
+    "val": 0.02039,
+    "test": 0.02046
+  },
+  "thresholds_prefixed_from_train_only": {
+    "tau_main": 75.0,
+    "tau_p90": 184.0,
+    "tau_p95": 239.0
+  },
+  "test_exceedance_rate_diagnostic_only": {
+    "ge_75": 0.3772,
+    "ge_p90": 0.0994,
+    "ge_p95": 0.0519
+  }
+}

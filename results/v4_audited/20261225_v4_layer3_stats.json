@@ -1,0 +1,4526 @@
+{
+  "date": "2026-12-25",
+  "protocol": "R3, P95, L in {12,24}, 3 seeds pooled",
+  "reconstruction": {
+    "beijing_strict57_raw_vs_sd_maxdiff_F1": {
+      "Mean": 0.0,
+      "LOCF": 0.0,
+      "Linear": 0.0,
+      "KNN": 0.0,
+      "HistGradientBoosting": 0.0,
+      "ImputeFormer": 0.0,
+      "StemGNN": 0.0,
+      "SAITS_Vanilla": 0.0,
+      "SAITS_+C1": 0.0,
+      "SAITS_+C2": 0.0,
+      "SAITS_+C3": 0.0,
+      "SAITS_+C1+C2": 0.0,
+      "SAITS_+C1+C3": 0.0,
+      "SAITS_+C1+C2+C3": 0.0,
+      "iTransformer_Vanilla": 0.0,
+      "iTransformer_+C1": 0.0,
+      "iTransformer_+C2": 0.0,
+      "iTransformer_+C3": 0.0,
+      "iTransformer_+C1+C2": 0.0,
+      "iTransformer_+C1+C3": 0.0,
+      "iTransformer_+C1+C2+C3": 0.0
+    },
+    "electricity_pure_raw_vs_sd_maxdiff_F1": {
+      "SAITS_+C2": 0.0,
+      "SAITS_+C3": 0.0,
+      "SAITS_Tuned_+C2": 0.0,
+      "SAITS_Tuned_+C3": 0.0,
+      "iTransformer_+C2": 0.0,
+      "iTransformer_+C3": 0.0
+    }
+  },
+  "active_stations": {
+    "BeijingAir": {
+      "active": [
+        "Aotizhongxin",
+        "Changping",
+        "Dingling",
+        "Dongsi",
+        "Guanyuan",
+        "Gucheng",
+        "Huairou",
+        "Nongzhanguan",
+        "Shunyi",
+        "Tiantan",
+        "Wanliu",
+        "Wanshouxigong"
+      ],
+      "n_active": 12,
+      "consistent_across_models": true,
+      "n_peaks_by_station": {
+        "Aotizhongxin": 474,
+        "Changping": 175,
+        "Dingling": 167,
+        "Dongsi": 559,
+        "Guanyuan": 454,
+        "Gucheng": 409,
+        "Huairou": 208,
+        "Nongzhanguan": 577,
+        "Shunyi": 439,
+        "Tiantan": 382,
+        "Wanliu": 362,
+        "Wanshouxigong": 533
+      }
+    },
+    "Electricity": {
+      "active": [
+        "MT_124",
+        "MT_156",
+        "MT_158",
+        "MT_163",
+        "MT_166",
+        "MT_168",
+        "MT_169",
+        "MT_171",
+        "MT_172",
+        "MT_174",
+        "MT_175",
+        "MT_176",
+        "MT_180",
+        "MT_182",
+        "MT_183",
+        "MT_187",
+        "MT_188",
+        "MT_189",
+        "MT_190"
+      ],
+      "n_active": 19,
+      "consistent_across_models": true,
+      "n_peaks_by_station": {
+        "MT_124": 753,
+        "MT_156": 1223,
+        "MT_158": 56,
+        "MT_159": 0,
+        "MT_163": 467,
+        "MT_166": 50,
+        "MT_168": 4,
+        "MT_169": 868,
+        "MT_171": 7,
+        "MT_172": 126,
+        "MT_174": 966,
+        "MT_175": 4,
+        "MT_176": 323,
+        "MT_180": 416,
+        "MT_182": 10,
+        "MT_183": 202,
+        "MT_187": 1639,
+        "MT_188": 1255,
+        "MT_189": 37,
+        "MT_190": 18
+      }
+    }
+  },
+  "contrasts": {
+    "BeijingAir": [
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C2+C3",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 3.92,
+        "CI95_pp": [
+          1.3,
+          7.6
+        ],
+        "p_boot": 0.006,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          5.91,
+          3.32,
+          2.52
+        ],
+        "station_win_tie_loss": [
+          10,
+          0,
+          2
+        ],
+        "station_win_rate": 0.8333,
+        "robust_win_ge2of3": 10,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 3.24,
+            "max_delta_pp": 4.7,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 4.55,
+              "Changping": 3.95,
+              "Dingling": 4.03,
+              "Dongsi": 3.54,
+              "Guanyuan": 3.68,
+              "Gucheng": 3.67,
+              "Huairou": 3.24,
+              "Nongzhanguan": 4.7,
+              "Shunyi": 3.25,
+              "Tiantan": 3.76,
+              "Wanliu": 4.07,
+              "Wanshouxigong": 4.02
+            }
+          },
+          "active": {
+            "min_delta_pp": 3.24,
+            "max_delta_pp": 4.7,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 4.55,
+              "Changping": 3.95,
+              "Dingling": 4.03,
+              "Dongsi": 3.54,
+              "Guanyuan": 3.68,
+              "Gucheng": 3.67,
+              "Huairou": 3.24,
+              "Nongzhanguan": 4.7,
+              "Shunyi": 3.25,
+              "Tiantan": 3.76,
+              "Wanliu": 4.07,
+              "Wanshouxigong": 4.02
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 4051,
+            "FP": 1517,
+            "FN": 688
+          },
+          "B": {
+            "TP": 3140,
+            "FP": 523,
+            "FN": 1599
+          }
+        },
+        "cost": {
+          "dFN": -911,
+          "dFP": 994,
+          "break_even_r": 1.091
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C2",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 5.32,
+        "CI95_pp": [
+          2.92,
+          8.92
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          9.74,
+          3.01,
+          3.21
+        ],
+        "station_win_tie_loss": [
+          12,
+          0,
+          0
+        ],
+        "station_win_rate": 1.0,
+        "robust_win_ge2of3": 11,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 4.83,
+            "max_delta_pp": 6.35,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 6.15,
+              "Changping": 5.43,
+              "Dingling": 5.5,
+              "Dongsi": 5.41,
+              "Guanyuan": 5.31,
+              "Gucheng": 5.26,
+              "Huairou": 4.83,
+              "Nongzhanguan": 6.35,
+              "Shunyi": 5.19,
+              "Tiantan": 5.47,
+              "Wanliu": 5.53,
+              "Wanshouxigong": 5.81
+            }
+          },
+          "active": {
+            "min_delta_pp": 4.83,
+            "max_delta_pp": 6.35,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 6.15,
+              "Changping": 5.43,
+              "Dingling": 5.5,
+              "Dongsi": 5.41,
+              "Guanyuan": 5.31,
+              "Gucheng": 5.26,
+              "Huairou": 4.83,
+              "Nongzhanguan": 6.35,
+              "Shunyi": 5.19,
+              "Tiantan": 5.47,
+              "Wanliu": 5.53,
+              "Wanshouxigong": 5.81
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 3906,
+            "FP": 1089,
+            "FN": 833
+          },
+          "B": {
+            "TP": 3140,
+            "FP": 523,
+            "FN": 1599
+          }
+        },
+        "cost": {
+          "dFN": -766,
+          "dFP": 566,
+          "break_even_r": 0.739
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 5.18,
+        "CI95_pp": [
+          2.78,
+          8.78
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          9.85,
+          2.86,
+          2.81
+        ],
+        "station_win_tie_loss": [
+          11,
+          0,
+          1
+        ],
+        "station_win_rate": 0.9167,
+        "robust_win_ge2of3": 10,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 4.74,
+            "max_delta_pp": 6.36,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 6.03,
+              "Changping": 5.27,
+              "Dingling": 5.22,
+              "Dongsi": 5.1,
+              "Guanyuan": 5.29,
+              "Gucheng": 5.15,
+              "Huairou": 4.74,
+              "Nongzhanguan": 6.36,
+              "Shunyi": 4.93,
+              "Tiantan": 5.29,
+              "Wanliu": 5.52,
+              "Wanshouxigong": 5.62
+            }
+          },
+          "active": {
+            "min_delta_pp": 4.74,
+            "max_delta_pp": 6.36,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 6.03,
+              "Changping": 5.27,
+              "Dingling": 5.22,
+              "Dongsi": 5.1,
+              "Guanyuan": 5.29,
+              "Gucheng": 5.15,
+              "Huairou": 4.74,
+              "Nongzhanguan": 6.36,
+              "Shunyi": 4.93,
+              "Tiantan": 5.29,
+              "Wanliu": 5.52,
+              "Wanshouxigong": 5.62
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 3927,
+            "FP": 1138,
+            "FN": 812
+          },
+          "B": {
+            "TP": 3140,
+            "FP": 523,
+            "FN": 1599
+          }
+        },
+        "cost": {
+          "dFN": -787,
+          "dFP": 615,
+          "break_even_r": 0.781
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C2",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 2.81,
+        "CI95_pp": [
+          0.88,
+          5.39
+        ],
+        "p_boot": 0.005,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          5.6,
+          1.1,
+          1.74
+        ],
+        "station_win_tie_loss": [
+          11,
+          0,
+          1
+        ],
+        "station_win_rate": 0.9167,
+        "robust_win_ge2of3": 10,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 2.48,
+            "max_delta_pp": 3.3,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 3.18,
+              "Changping": 2.83,
+              "Dingling": 2.91,
+              "Dongsi": 2.7,
+              "Guanyuan": 2.67,
+              "Gucheng": 2.83,
+              "Huairou": 2.48,
+              "Nongzhanguan": 3.3,
+              "Shunyi": 3.14,
+              "Tiantan": 2.85,
+              "Wanliu": 2.63,
+              "Wanshouxigong": 3.17
+            }
+          },
+          "active": {
+            "min_delta_pp": 2.48,
+            "max_delta_pp": 3.3,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 3.18,
+              "Changping": 2.83,
+              "Dingling": 2.91,
+              "Dongsi": 2.7,
+              "Guanyuan": 2.67,
+              "Gucheng": 2.83,
+              "Huairou": 2.48,
+              "Nongzhanguan": 3.3,
+              "Shunyi": 3.14,
+              "Tiantan": 2.85,
+              "Wanliu": 2.63,
+              "Wanshouxigong": 3.17
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 3460,
+            "FP": 715,
+            "FN": 1279
+          },
+          "B": {
+            "TP": 3140,
+            "FP": 523,
+            "FN": 1599
+          }
+        },
+        "cost": {
+          "dFN": -320,
+          "dFP": 192,
+          "break_even_r": 0.6
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C3",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 2.11,
+        "CI95_pp": [
+          0.91,
+          3.75
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          3.32,
+          2.14,
+          0.86
+        ],
+        "station_win_tie_loss": [
+          10,
+          0,
+          2
+        ],
+        "station_win_rate": 0.8333,
+        "robust_win_ge2of3": 9,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 1.92,
+            "max_delta_pp": 2.71,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 2.3,
+              "Changping": 2.2,
+              "Dingling": 2.06,
+              "Dongsi": 1.92,
+              "Guanyuan": 2.23,
+              "Gucheng": 2.24,
+              "Huairou": 1.93,
+              "Nongzhanguan": 2.71,
+              "Shunyi": 2.42,
+              "Tiantan": 2.12,
+              "Wanliu": 2.08,
+              "Wanshouxigong": 2.16
+            }
+          },
+          "active": {
+            "min_delta_pp": 1.92,
+            "max_delta_pp": 2.71,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 2.3,
+              "Changping": 2.2,
+              "Dingling": 2.06,
+              "Dongsi": 1.92,
+              "Guanyuan": 2.23,
+              "Gucheng": 2.24,
+              "Huairou": 1.93,
+              "Nongzhanguan": 2.71,
+              "Shunyi": 2.42,
+              "Tiantan": 2.12,
+              "Wanliu": 2.08,
+              "Wanshouxigong": 2.16
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 3383,
+            "FP": 672,
+            "FN": 1356
+          },
+          "B": {
+            "TP": 3140,
+            "FP": 523,
+            "FN": 1599
+          }
+        },
+        "cost": {
+          "dFN": -243,
+          "dFP": 149,
+          "break_even_r": 0.613
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C2+C3",
+        "B": "Linear",
+        "Micro_diff_pp": 8.67,
+        "CI95_pp": [
+          4.65,
+          13.44
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          7.84,
+          9.46,
+          8.72
+        ],
+        "station_win_tie_loss": [
+          10,
+          0,
+          2
+        ],
+        "station_win_rate": 0.8333,
+        "robust_win_ge2of3": 11,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 7.93,
+            "max_delta_pp": 9.03,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 8.44,
+              "Changping": 9.01,
+              "Dingling": 9.0,
+              "Dongsi": 7.93,
+              "Guanyuan": 8.57,
+              "Gucheng": 8.34,
+              "Huairou": 9.03,
+              "Nongzhanguan": 8.54,
+              "Shunyi": 8.27,
+              "Tiantan": 8.6,
+              "Wanliu": 8.76,
+              "Wanshouxigong": 8.02
+            }
+          },
+          "active": {
+            "min_delta_pp": 7.93,
+            "max_delta_pp": 9.03,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 8.44,
+              "Changping": 9.01,
+              "Dingling": 9.0,
+              "Dongsi": 7.93,
+              "Guanyuan": 8.57,
+              "Gucheng": 8.34,
+              "Huairou": 9.03,
+              "Nongzhanguan": 8.54,
+              "Shunyi": 8.27,
+              "Tiantan": 8.6,
+              "Wanliu": 8.76,
+              "Wanshouxigong": 8.02
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 4051,
+            "FP": 1517,
+            "FN": 688
+          },
+          "B": {
+            "TP": 3258,
+            "FP": 1304,
+            "FN": 1481
+          }
+        },
+        "cost": {
+          "dFN": -793,
+          "dFP": 213,
+          "break_even_r": 0.269
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C2+C3",
+        "B": "ImputeFormer",
+        "Micro_diff_pp": 41.96,
+        "CI95_pp": [
+          35.81,
+          49.02
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          44.68,
+          37.53,
+          43.67
+        ],
+        "station_win_tie_loss": [
+          12,
+          0,
+          0
+        ],
+        "station_win_rate": 1.0,
+        "robust_win_ge2of3": 12,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 40.85,
+            "max_delta_pp": 43.61,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 41.03,
+              "Changping": 42.15,
+              "Dingling": 42.06,
+              "Dongsi": 41.85,
+              "Guanyuan": 41.5,
+              "Gucheng": 42.28,
+              "Huairou": 41.77,
+              "Nongzhanguan": 40.91,
+              "Shunyi": 41.29,
+              "Tiantan": 41.81,
+              "Wanliu": 40.85,
+              "Wanshouxigong": 43.61
+            }
+          },
+          "active": {
+            "min_delta_pp": 40.85,
+            "max_delta_pp": 43.61,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 41.03,
+              "Changping": 42.15,
+              "Dingling": 42.06,
+              "Dongsi": 41.85,
+              "Guanyuan": 41.5,
+              "Gucheng": 42.28,
+              "Huairou": 41.77,
+              "Nongzhanguan": 40.91,
+              "Shunyi": 41.29,
+              "Tiantan": 41.81,
+              "Wanliu": 40.85,
+              "Wanshouxigong": 43.61
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 4051,
+            "FP": 1517,
+            "FN": 688
+          },
+          "B": {
+            "TP": 1091,
+            "FP": 91,
+            "FN": 3648
+          }
+        },
+        "cost": {
+          "dFN": -2960,
+          "dFP": 1426,
+          "break_even_r": 0.482
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C2+C3",
+        "B": "StemGNN",
+        "Micro_diff_pp": 32.87,
+        "CI95_pp": [
+          24.64,
+          41.78
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          36.46,
+          26.21,
+          35.95
+        ],
+        "station_win_tie_loss": [
+          12,
+          0,
+          0
+        ],
+        "station_win_rate": 1.0,
+        "robust_win_ge2of3": 12,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 30.86,
+            "max_delta_pp": 34.22,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 33.38,
+              "Changping": 32.64,
+              "Dingling": 32.95,
+              "Dongsi": 32.51,
+              "Guanyuan": 31.31,
+              "Gucheng": 32.95,
+              "Huairou": 31.92,
+              "Nongzhanguan": 34.22,
+              "Shunyi": 30.86,
+              "Tiantan": 32.31,
+              "Wanliu": 32.76,
+              "Wanshouxigong": 33.07
+            }
+          },
+          "active": {
+            "min_delta_pp": 30.86,
+            "max_delta_pp": 34.22,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 33.38,
+              "Changping": 32.64,
+              "Dingling": 32.95,
+              "Dongsi": 32.51,
+              "Guanyuan": 31.31,
+              "Gucheng": 32.95,
+              "Huairou": 31.92,
+              "Nongzhanguan": 34.22,
+              "Shunyi": 30.86,
+              "Tiantan": 32.31,
+              "Wanliu": 32.76,
+              "Wanshouxigong": 33.07
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 4051,
+            "FP": 1517,
+            "FN": 688
+          },
+          "B": {
+            "TP": 1433,
+            "FP": 52,
+            "FN": 3306
+          }
+        },
+        "cost": {
+          "dFN": -2618,
+          "dFP": 1465,
+          "break_even_r": 0.56
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C2+C3",
+        "B": "SAITS_+C1+C2",
+        "Micro_diff_pp": -1.41,
+        "CI95_pp": [
+          -2.33,
+          -0.61
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 1,
+        "seed_diffs_pp": [
+          -3.83,
+          0.31,
+          -0.69
+        ],
+        "station_win_tie_loss": [
+          2,
+          0,
+          10
+        ],
+        "station_win_rate": 0.1667,
+        "robust_win_ge2of3": 2,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -1.95,
+            "max_delta_pp": -1.46,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": -1.6,
+              "Changping": -1.48,
+              "Dingling": -1.47,
+              "Dongsi": -1.86,
+              "Guanyuan": -1.63,
+              "Gucheng": -1.6,
+              "Huairou": -1.6,
+              "Nongzhanguan": -1.65,
+              "Shunyi": -1.95,
+              "Tiantan": -1.71,
+              "Wanliu": -1.46,
+              "Wanshouxigong": -1.79
+            }
+          },
+          "active": {
+            "min_delta_pp": -1.95,
+            "max_delta_pp": -1.46,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": -1.6,
+              "Changping": -1.48,
+              "Dingling": -1.47,
+              "Dongsi": -1.86,
+              "Guanyuan": -1.63,
+              "Gucheng": -1.6,
+              "Huairou": -1.6,
+              "Nongzhanguan": -1.65,
+              "Shunyi": -1.95,
+              "Tiantan": -1.71,
+              "Wanliu": -1.46,
+              "Wanshouxigong": -1.79
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 4051,
+            "FP": 1517,
+            "FN": 688
+          },
+          "B": {
+            "TP": 3906,
+            "FP": 1089,
+            "FN": 833
+          }
+        },
+        "cost": {
+          "dFN": -145,
+          "dFP": 428,
+          "break_even_r": 2.952
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C2",
+        "B": "Linear",
+        "Micro_diff_pp": 10.08,
+        "CI95_pp": [
+          6.24,
+          14.83
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          11.67,
+          9.15,
+          9.41
+        ],
+        "station_win_tie_loss": [
+          12,
+          0,
+          0
+        ],
+        "station_win_rate": 1.0,
+        "robust_win_ge2of3": 12,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 9.79,
+            "max_delta_pp": 10.63,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 10.04,
+              "Changping": 10.49,
+              "Dingling": 10.47,
+              "Dongsi": 9.79,
+              "Guanyuan": 10.2,
+              "Gucheng": 9.93,
+              "Huairou": 10.63,
+              "Nongzhanguan": 10.19,
+              "Shunyi": 10.22,
+              "Tiantan": 10.31,
+              "Wanliu": 10.23,
+              "Wanshouxigong": 9.81
+            }
+          },
+          "active": {
+            "min_delta_pp": 9.79,
+            "max_delta_pp": 10.63,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 10.04,
+              "Changping": 10.49,
+              "Dingling": 10.47,
+              "Dongsi": 9.79,
+              "Guanyuan": 10.2,
+              "Gucheng": 9.93,
+              "Huairou": 10.63,
+              "Nongzhanguan": 10.19,
+              "Shunyi": 10.22,
+              "Tiantan": 10.31,
+              "Wanliu": 10.23,
+              "Wanshouxigong": 9.81
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 3906,
+            "FP": 1089,
+            "FN": 833
+          },
+          "B": {
+            "TP": 3258,
+            "FP": 1304,
+            "FN": 1481
+          }
+        },
+        "cost": {
+          "dFN": -648,
+          "dFP": -215,
+          "break_even_r": null
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C2",
+        "B": "SAITS_+C1",
+        "Micro_diff_pp": 0.15,
+        "CI95_pp": [
+          -0.58,
+          0.8
+        ],
+        "p_boot": 0.67866,
+        "seeds_A_gt_B": 2,
+        "seed_diffs_pp": [
+          -0.11,
+          0.15,
+          0.4
+        ],
+        "station_win_tie_loss": [
+          7,
+          0,
+          5
+        ],
+        "station_win_rate": 0.5833,
+        "robust_win_ge2of3": 7,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -0.01,
+            "max_delta_pp": 0.3,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "Nongzhanguan",
+                -0.01
+              ]
+            ],
+            "deltas": {
+              "Aotizhongxin": 0.12,
+              "Changping": 0.17,
+              "Dingling": 0.27,
+              "Dongsi": 0.3,
+              "Guanyuan": 0.03,
+              "Gucheng": 0.11,
+              "Huairou": 0.1,
+              "Nongzhanguan": -0.01,
+              "Shunyi": 0.26,
+              "Tiantan": 0.18,
+              "Wanliu": 0.01,
+              "Wanshouxigong": 0.19
+            }
+          },
+          "active": {
+            "min_delta_pp": -0.01,
+            "max_delta_pp": 0.3,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "Nongzhanguan",
+                -0.01
+              ]
+            ],
+            "deltas": {
+              "Aotizhongxin": 0.12,
+              "Changping": 0.17,
+              "Dingling": 0.27,
+              "Dongsi": 0.3,
+              "Guanyuan": 0.03,
+              "Gucheng": 0.11,
+              "Huairou": 0.1,
+              "Nongzhanguan": -0.01,
+              "Shunyi": 0.26,
+              "Tiantan": 0.18,
+              "Wanliu": 0.01,
+              "Wanshouxigong": 0.19
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 3906,
+            "FP": 1089,
+            "FN": 833
+          },
+          "B": {
+            "TP": 3927,
+            "FP": 1138,
+            "FN": 812
+          }
+        },
+        "cost": {
+          "dFN": 21,
+          "dFP": -49,
+          "break_even_r": null
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_+C1+C3",
+        "B": "SAITS_+C1",
+        "Micro_diff_pp": -0.68,
+        "CI95_pp": [
+          -1.68,
+          0.09
+        ],
+        "p_boot": 0.09695,
+        "seeds_A_gt_B": 0,
+        "seed_diffs_pp": [
+          -0.63,
+          -0.1,
+          -1.32
+        ],
+        "station_win_tie_loss": [
+          3,
+          0,
+          9
+        ],
+        "station_win_rate": 0.25,
+        "robust_win_ge2of3": 4,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -0.77,
+            "max_delta_pp": -0.51,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": -0.53,
+              "Changping": -0.67,
+              "Dingling": -0.61,
+              "Dongsi": -0.69,
+              "Guanyuan": -0.55,
+              "Gucheng": -0.51,
+              "Huairou": -0.77,
+              "Nongzhanguan": -0.52,
+              "Shunyi": -0.69,
+              "Tiantan": -0.66,
+              "Wanliu": -0.56,
+              "Wanshouxigong": -0.7
+            }
+          },
+          "active": {
+            "min_delta_pp": -0.77,
+            "max_delta_pp": -0.51,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": -0.53,
+              "Changping": -0.67,
+              "Dingling": -0.61,
+              "Dongsi": -0.69,
+              "Guanyuan": -0.55,
+              "Gucheng": -0.51,
+              "Huairou": -0.77,
+              "Nongzhanguan": -0.52,
+              "Shunyi": -0.69,
+              "Tiantan": -0.66,
+              "Wanliu": -0.56,
+              "Wanshouxigong": -0.7
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 4030,
+            "FP": 1371,
+            "FN": 709
+          },
+          "B": {
+            "TP": 3927,
+            "FP": 1138,
+            "FN": 812
+          }
+        },
+        "cost": {
+          "dFN": -103,
+          "dFP": 233,
+          "break_even_r": 2.262
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "iTransformer_+C1+C2+C3",
+        "B": "iTransformer_Vanilla",
+        "Micro_diff_pp": 23.03,
+        "CI95_pp": [
+          13.57,
+          30.42
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          25.1,
+          30.01,
+          13.96
+        ],
+        "station_win_tie_loss": [
+          12,
+          0,
+          0
+        ],
+        "station_win_rate": 1.0,
+        "robust_win_ge2of3": 12,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 22.82,
+            "max_delta_pp": 25.11,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 23.69,
+              "Changping": 23.59,
+              "Dingling": 23.69,
+              "Dongsi": 24.25,
+              "Guanyuan": 23.58,
+              "Gucheng": 23.16,
+              "Huairou": 24.11,
+              "Nongzhanguan": 22.82,
+              "Shunyi": 25.11,
+              "Tiantan": 24.79,
+              "Wanliu": 23.59,
+              "Wanshouxigong": 24.27
+            }
+          },
+          "active": {
+            "min_delta_pp": 22.82,
+            "max_delta_pp": 25.11,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 23.69,
+              "Changping": 23.59,
+              "Dingling": 23.69,
+              "Dongsi": 24.25,
+              "Guanyuan": 23.58,
+              "Gucheng": 23.16,
+              "Huairou": 24.11,
+              "Nongzhanguan": 22.82,
+              "Shunyi": 25.11,
+              "Tiantan": 24.79,
+              "Wanliu": 23.59,
+              "Wanshouxigong": 24.27
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 816,
+            "FP": 163,
+            "FN": 3923
+          },
+          "B": {
+            "TP": 113,
+            "FP": 6,
+            "FN": 4626
+          }
+        },
+        "cost": {
+          "dFN": -703,
+          "dFP": 157,
+          "break_even_r": 0.223
+        }
+      },
+      {
+        "dataset": "BeijingAir",
+        "A": "SAITS_Vanilla",
+        "B": "Linear",
+        "Micro_diff_pp": 4.75,
+        "CI95_pp": [
+          1.56,
+          8.28
+        ],
+        "p_boot": 0.008,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          1.93,
+          6.14,
+          6.2
+        ],
+        "station_win_tie_loss": [
+          9,
+          0,
+          3
+        ],
+        "station_win_rate": 0.75,
+        "robust_win_ge2of3": 9,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 3.84,
+            "max_delta_pp": 5.8,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 3.88,
+              "Changping": 5.06,
+              "Dingling": 4.97,
+              "Dongsi": 4.38,
+              "Guanyuan": 4.88,
+              "Gucheng": 4.67,
+              "Huairou": 5.8,
+              "Nongzhanguan": 3.84,
+              "Shunyi": 5.03,
+              "Tiantan": 4.84,
+              "Wanliu": 4.7,
+              "Wanshouxigong": 4.0
+            }
+          },
+          "active": {
+            "min_delta_pp": 3.84,
+            "max_delta_pp": 5.8,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "Aotizhongxin": 3.88,
+              "Changping": 5.06,
+              "Dingling": 4.97,
+              "Dongsi": 4.38,
+              "Guanyuan": 4.88,
+              "Gucheng": 4.67,
+              "Huairou": 5.8,
+              "Nongzhanguan": 3.84,
+              "Shunyi": 5.03,
+              "Tiantan": 4.84,
+              "Wanliu": 4.7,
+              "Wanshouxigong": 4.0
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 3140,
+            "FP": 523,
+            "FN": 1599
+          },
+          "B": {
+            "TP": 3258,
+            "FP": 1304,
+            "FN": 1481
+          }
+        },
+        "cost": {
+          "dFN": 118,
+          "dFP": -781,
+          "break_even_r": null
+        }
+      }
+    ],
+    "Electricity": [
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_Tuned_+CS-PeakPlug",
+        "B": "KNN",
+        "Micro_diff_pp": 2.36,
+        "CI95_pp": [
+          -0.28,
+          5.06
+        ],
+        "p_boot": 0.09095,
+        "seeds_A_gt_B": 2,
+        "seed_diffs_pp": [
+          4.87,
+          -1.31,
+          3.52
+        ],
+        "station_win_tie_loss": [
+          2,
+          6,
+          11
+        ],
+        "station_win_rate": 0.1053,
+        "robust_win_ge2of3": 2,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -5.77,
+            "max_delta_pp": 6.09,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_187",
+                -5.77
+              ]
+            ],
+            "deltas": {
+              "MT_124": 3.08,
+              "MT_156": 3.59,
+              "MT_158": 2.42,
+              "MT_159": 2.4,
+              "MT_163": 2.48,
+              "MT_166": 2.45,
+              "MT_168": 2.37,
+              "MT_169": 3.47,
+              "MT_171": 2.39,
+              "MT_172": 2.35,
+              "MT_174": 6.09,
+              "MT_175": 2.31,
+              "MT_176": 3.12,
+              "MT_180": 2.64,
+              "MT_182": 2.38,
+              "MT_183": 2.43,
+              "MT_187": -5.77,
+              "MT_188": 1.98,
+              "MT_189": 2.32,
+              "MT_190": 2.24
+            }
+          },
+          "active": {
+            "min_delta_pp": -5.77,
+            "max_delta_pp": 6.09,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_187",
+                -5.77
+              ]
+            ],
+            "deltas": {
+              "MT_124": 3.08,
+              "MT_156": 3.59,
+              "MT_158": 2.42,
+              "MT_163": 2.48,
+              "MT_166": 2.45,
+              "MT_168": 2.37,
+              "MT_169": 3.47,
+              "MT_171": 2.39,
+              "MT_172": 2.35,
+              "MT_174": 6.09,
+              "MT_175": 2.31,
+              "MT_176": 3.12,
+              "MT_180": 2.64,
+              "MT_182": 2.38,
+              "MT_183": 2.43,
+              "MT_187": -5.77,
+              "MT_188": 1.98,
+              "MT_189": 2.32,
+              "MT_190": 2.24
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1975,
+            "FP": 1882,
+            "FN": 6449
+          },
+          "B": {
+            "TP": 1812,
+            "FP": 1941,
+            "FN": 6612
+          }
+        },
+        "cost": {
+          "dFN": -163,
+          "dFP": -59,
+          "break_even_r": null
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_Tuned_+CS-PeakPlug",
+        "B": "SAITS_Tuned",
+        "Micro_diff_pp": 7.62,
+        "CI95_pp": [
+          5.62,
+          9.62
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          16.57,
+          5.82,
+          0.46
+        ],
+        "station_win_tie_loss": [
+          6,
+          10,
+          3
+        ],
+        "station_win_rate": 0.3158,
+        "robust_win_ge2of3": 4,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 3.59,
+            "max_delta_pp": 9.31,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 7.42,
+              "MT_156": 3.59,
+              "MT_158": 7.29,
+              "MT_159": 7.26,
+              "MT_163": 7.44,
+              "MT_166": 7.31,
+              "MT_168": 7.26,
+              "MT_169": 7.56,
+              "MT_171": 7.26,
+              "MT_172": 7.3,
+              "MT_174": 9.08,
+              "MT_175": 7.27,
+              "MT_176": 7.42,
+              "MT_180": 7.42,
+              "MT_182": 7.26,
+              "MT_183": 7.34,
+              "MT_187": 9.31,
+              "MT_188": 5.79,
+              "MT_189": 7.27,
+              "MT_190": 7.32
+            }
+          },
+          "active": {
+            "min_delta_pp": 3.59,
+            "max_delta_pp": 9.31,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 7.42,
+              "MT_156": 3.59,
+              "MT_158": 7.29,
+              "MT_163": 7.44,
+              "MT_166": 7.31,
+              "MT_168": 7.26,
+              "MT_169": 7.56,
+              "MT_171": 7.26,
+              "MT_172": 7.3,
+              "MT_174": 9.08,
+              "MT_175": 7.27,
+              "MT_176": 7.42,
+              "MT_180": 7.42,
+              "MT_182": 7.26,
+              "MT_183": 7.34,
+              "MT_187": 9.31,
+              "MT_188": 5.79,
+              "MT_189": 7.27,
+              "MT_190": 7.32
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1975,
+            "FP": 1882,
+            "FN": 6449
+          },
+          "B": {
+            "TP": 1388,
+            "FP": 1334,
+            "FN": 7036
+          }
+        },
+        "cost": {
+          "dFN": -587,
+          "dFP": 548,
+          "break_even_r": 0.934
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_Tuned",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 14.34,
+        "CI95_pp": [
+          12.24,
+          16.47
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          10.27,
+          10.96,
+          21.8
+        ],
+        "station_win_tie_loss": [
+          7,
+          10,
+          2
+        ],
+        "station_win_rate": 0.3684,
+        "robust_win_ge2of3": 4,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 11.43,
+            "max_delta_pp": 15.86,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 15.64,
+              "MT_156": 14.92,
+              "MT_158": 14.77,
+              "MT_159": 14.71,
+              "MT_163": 15.26,
+              "MT_166": 14.74,
+              "MT_168": 14.71,
+              "MT_169": 15.86,
+              "MT_171": 14.71,
+              "MT_172": 14.82,
+              "MT_174": 15.06,
+              "MT_175": 14.71,
+              "MT_176": 15.06,
+              "MT_180": 15.2,
+              "MT_182": 14.72,
+              "MT_183": 14.94,
+              "MT_187": 11.43,
+              "MT_188": 12.01,
+              "MT_189": 14.75,
+              "MT_190": 14.74
+            }
+          },
+          "active": {
+            "min_delta_pp": 11.43,
+            "max_delta_pp": 15.86,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 15.64,
+              "MT_156": 14.92,
+              "MT_158": 14.77,
+              "MT_163": 15.26,
+              "MT_166": 14.74,
+              "MT_168": 14.71,
+              "MT_169": 15.86,
+              "MT_171": 14.71,
+              "MT_172": 14.82,
+              "MT_174": 15.06,
+              "MT_175": 14.71,
+              "MT_176": 15.06,
+              "MT_180": 15.2,
+              "MT_182": 14.72,
+              "MT_183": 14.94,
+              "MT_187": 11.43,
+              "MT_188": 12.01,
+              "MT_189": 14.75,
+              "MT_190": 14.74
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1388,
+            "FP": 1334,
+            "FN": 7036
+          },
+          "B": {
+            "TP": 476,
+            "FP": 434,
+            "FN": 7948
+          }
+        },
+        "cost": {
+          "dFN": -912,
+          "dFP": 900,
+          "break_even_r": 0.987
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_Tuned_+CS-PeakPlug",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 21.96,
+        "CI95_pp": [
+          19.54,
+          24.37
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          26.84,
+          16.78,
+          22.26
+        ],
+        "station_win_tie_loss": [
+          7,
+          11,
+          1
+        ],
+        "station_win_rate": 0.3684,
+        "robust_win_ge2of3": 4,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 17.8,
+            "max_delta_pp": 24.13,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 23.06,
+              "MT_156": 18.51,
+              "MT_158": 22.06,
+              "MT_159": 21.97,
+              "MT_163": 22.7,
+              "MT_166": 22.06,
+              "MT_168": 21.97,
+              "MT_169": 23.42,
+              "MT_171": 21.97,
+              "MT_172": 22.12,
+              "MT_174": 24.13,
+              "MT_175": 21.98,
+              "MT_176": 22.48,
+              "MT_180": 22.62,
+              "MT_182": 21.98,
+              "MT_183": 22.28,
+              "MT_187": 20.74,
+              "MT_188": 17.8,
+              "MT_189": 22.02,
+              "MT_190": 22.07
+            }
+          },
+          "active": {
+            "min_delta_pp": 17.8,
+            "max_delta_pp": 24.13,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 23.06,
+              "MT_156": 18.51,
+              "MT_158": 22.06,
+              "MT_163": 22.7,
+              "MT_166": 22.06,
+              "MT_168": 21.97,
+              "MT_169": 23.42,
+              "MT_171": 21.97,
+              "MT_172": 22.12,
+              "MT_174": 24.13,
+              "MT_175": 21.98,
+              "MT_176": 22.48,
+              "MT_180": 22.62,
+              "MT_182": 21.98,
+              "MT_183": 22.28,
+              "MT_187": 20.74,
+              "MT_188": 17.8,
+              "MT_189": 22.02,
+              "MT_190": 22.07
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1975,
+            "FP": 1882,
+            "FN": 6449
+          },
+          "B": {
+            "TP": 476,
+            "FP": 434,
+            "FN": 7948
+          }
+        },
+        "cost": {
+          "dFN": -1499,
+          "dFP": 1448,
+          "break_even_r": 0.966
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_Tuned_+CS-PeakPlug",
+        "B": "Linear",
+        "Micro_diff_pp": 3.93,
+        "CI95_pp": [
+          0.5,
+          7.5
+        ],
+        "p_boot": 0.02799,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          4.44,
+          4.4,
+          2.96
+        ],
+        "station_win_tie_loss": [
+          3,
+          5,
+          11
+        ],
+        "station_win_rate": 0.1579,
+        "robust_win_ge2of3": 3,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -1.4,
+            "max_delta_pp": 7.09,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_188",
+                -1.4
+              ]
+            ],
+            "deltas": {
+              "MT_124": 4.47,
+              "MT_156": 0.31,
+              "MT_158": 3.97,
+              "MT_159": 3.87,
+              "MT_163": 6.24,
+              "MT_166": 3.97,
+              "MT_168": 3.87,
+              "MT_169": 5.85,
+              "MT_171": 3.87,
+              "MT_172": 3.95,
+              "MT_174": 7.09,
+              "MT_175": 3.88,
+              "MT_176": 4.02,
+              "MT_180": 5.42,
+              "MT_182": 3.86,
+              "MT_183": 3.99,
+              "MT_187": 0.26,
+              "MT_188": -1.4,
+              "MT_189": 3.99,
+              "MT_190": 3.95
+            }
+          },
+          "active": {
+            "min_delta_pp": -1.4,
+            "max_delta_pp": 7.09,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_188",
+                -1.4
+              ]
+            ],
+            "deltas": {
+              "MT_124": 4.47,
+              "MT_156": 0.31,
+              "MT_158": 3.97,
+              "MT_163": 6.24,
+              "MT_166": 3.97,
+              "MT_168": 3.87,
+              "MT_169": 5.85,
+              "MT_171": 3.87,
+              "MT_172": 3.95,
+              "MT_174": 7.09,
+              "MT_175": 3.88,
+              "MT_176": 4.02,
+              "MT_180": 5.42,
+              "MT_182": 3.86,
+              "MT_183": 3.99,
+              "MT_187": 0.26,
+              "MT_188": -1.4,
+              "MT_189": 3.99,
+              "MT_190": 3.95
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1975,
+            "FP": 1882,
+            "FN": 6449
+          },
+          "B": {
+            "TP": 1988,
+            "FP": 3640,
+            "FN": 6436
+          }
+        },
+        "cost": {
+          "dFN": 13,
+          "dFP": -1758,
+          "break_even_r": null
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_+C1",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": -0.91,
+        "CI95_pp": [
+          -2.66,
+          0.96
+        ],
+        "p_boot": 0.32484,
+        "seeds_A_gt_B": 1,
+        "seed_diffs_pp": [
+          -1.57,
+          -2.82,
+          1.69
+        ],
+        "station_win_tie_loss": [
+          3,
+          12,
+          4
+        ],
+        "station_win_rate": 0.1579,
+        "robust_win_ge2of3": 2,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -2.3,
+            "max_delta_pp": 0.42,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_174",
+                0.42
+              ]
+            ],
+            "deltas": {
+              "MT_124": -1.12,
+              "MT_156": -0.41,
+              "MT_158": -0.9,
+              "MT_159": -0.9,
+              "MT_163": -0.94,
+              "MT_166": -0.93,
+              "MT_168": -0.9,
+              "MT_169": -0.87,
+              "MT_171": -0.9,
+              "MT_172": -0.91,
+              "MT_174": 0.42,
+              "MT_175": -0.9,
+              "MT_176": -1.18,
+              "MT_180": -0.93,
+              "MT_182": -0.9,
+              "MT_183": -0.91,
+              "MT_187": -2.3,
+              "MT_188": -0.91,
+              "MT_189": -0.9,
+              "MT_190": -0.9
+            }
+          },
+          "active": {
+            "min_delta_pp": -2.3,
+            "max_delta_pp": 0.42,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_174",
+                0.42
+              ]
+            ],
+            "deltas": {
+              "MT_124": -1.12,
+              "MT_156": -0.41,
+              "MT_158": -0.9,
+              "MT_163": -0.94,
+              "MT_166": -0.93,
+              "MT_168": -0.9,
+              "MT_169": -0.87,
+              "MT_171": -0.9,
+              "MT_172": -0.91,
+              "MT_174": 0.42,
+              "MT_175": -0.9,
+              "MT_176": -1.18,
+              "MT_180": -0.93,
+              "MT_182": -0.9,
+              "MT_183": -0.91,
+              "MT_187": -2.3,
+              "MT_188": -0.91,
+              "MT_189": -0.9,
+              "MT_190": -0.9
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 429,
+            "FP": 371,
+            "FN": 7995
+          },
+          "B": {
+            "TP": 476,
+            "FP": 434,
+            "FN": 7948
+          }
+        },
+        "cost": {
+          "dFN": 47,
+          "dFP": -63,
+          "break_even_r": null
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_+C1+C2",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 11.07,
+        "CI95_pp": [
+          9.26,
+          13.03
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 2,
+        "seed_diffs_pp": [
+          -0.42,
+          12.02,
+          21.61
+        ],
+        "station_win_tie_loss": [
+          9,
+          9,
+          1
+        ],
+        "station_win_rate": 0.4737,
+        "robust_win_ge2of3": 6,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 10.68,
+            "max_delta_pp": 13.16,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 12.68,
+              "MT_156": 12.52,
+              "MT_158": 12.2,
+              "MT_159": 12.15,
+              "MT_163": 12.62,
+              "MT_166": 12.16,
+              "MT_168": 12.15,
+              "MT_169": 13.16,
+              "MT_171": 12.15,
+              "MT_172": 12.2,
+              "MT_174": 11.02,
+              "MT_175": 12.15,
+              "MT_176": 12.21,
+              "MT_180": 12.57,
+              "MT_182": 12.16,
+              "MT_183": 12.35,
+              "MT_187": 10.89,
+              "MT_188": 10.68,
+              "MT_189": 12.2,
+              "MT_190": 12.1
+            }
+          },
+          "active": {
+            "min_delta_pp": 10.68,
+            "max_delta_pp": 13.16,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 12.68,
+              "MT_156": 12.52,
+              "MT_158": 12.2,
+              "MT_163": 12.62,
+              "MT_166": 12.16,
+              "MT_168": 12.15,
+              "MT_169": 13.16,
+              "MT_171": 12.15,
+              "MT_172": 12.2,
+              "MT_174": 11.02,
+              "MT_175": 12.15,
+              "MT_176": 12.21,
+              "MT_180": 12.57,
+              "MT_182": 12.16,
+              "MT_183": 12.35,
+              "MT_187": 10.89,
+              "MT_188": 10.68,
+              "MT_189": 12.2,
+              "MT_190": 12.1
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1199,
+            "FP": 1109,
+            "FN": 7225
+          },
+          "B": {
+            "TP": 476,
+            "FP": 434,
+            "FN": 7948
+          }
+        },
+        "cost": {
+          "dFN": -723,
+          "dFP": 675,
+          "break_even_r": 0.934
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "KNN",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 19.6,
+        "CI95_pp": [
+          16.9,
+          22.3
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          21.97,
+          18.09,
+          18.74
+        ],
+        "station_win_tie_loss": [
+          12,
+          6,
+          1
+        ],
+        "station_win_rate": 0.6316,
+        "robust_win_ge2of3": 11,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 14.92,
+            "max_delta_pp": 26.51,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 19.97,
+              "MT_156": 14.92,
+              "MT_158": 19.64,
+              "MT_159": 19.57,
+              "MT_163": 20.21,
+              "MT_166": 19.61,
+              "MT_168": 19.6,
+              "MT_169": 19.95,
+              "MT_171": 19.58,
+              "MT_172": 19.76,
+              "MT_174": 18.04,
+              "MT_175": 19.66,
+              "MT_176": 19.36,
+              "MT_180": 19.98,
+              "MT_182": 19.6,
+              "MT_183": 19.85,
+              "MT_187": 26.51,
+              "MT_188": 15.82,
+              "MT_189": 19.71,
+              "MT_190": 19.82
+            }
+          },
+          "active": {
+            "min_delta_pp": 14.92,
+            "max_delta_pp": 26.51,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 19.97,
+              "MT_156": 14.92,
+              "MT_158": 19.64,
+              "MT_163": 20.21,
+              "MT_166": 19.61,
+              "MT_168": 19.6,
+              "MT_169": 19.95,
+              "MT_171": 19.58,
+              "MT_172": 19.76,
+              "MT_174": 18.04,
+              "MT_175": 19.66,
+              "MT_176": 19.36,
+              "MT_180": 19.98,
+              "MT_182": 19.6,
+              "MT_183": 19.85,
+              "MT_187": 26.51,
+              "MT_188": 15.82,
+              "MT_189": 19.71,
+              "MT_190": 19.82
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1812,
+            "FP": 1941,
+            "FN": 6612
+          },
+          "B": {
+            "TP": 476,
+            "FP": 434,
+            "FN": 7948
+          }
+        },
+        "cost": {
+          "dFN": -1336,
+          "dFP": 1507,
+          "break_even_r": 1.128
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_+C1+C2+C3",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": 11.99,
+        "CI95_pp": [
+          10.19,
+          13.94
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          0.63,
+          13.1,
+          22.26
+        ],
+        "station_win_tie_loss": [
+          9,
+          9,
+          1
+        ],
+        "station_win_rate": 0.4737,
+        "robust_win_ge2of3": 6,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 11.49,
+            "max_delta_pp": 14.16,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 13.7,
+              "MT_156": 13.23,
+              "MT_158": 13.14,
+              "MT_159": 13.08,
+              "MT_163": 13.59,
+              "MT_166": 13.11,
+              "MT_168": 13.09,
+              "MT_169": 14.16,
+              "MT_171": 13.09,
+              "MT_172": 13.14,
+              "MT_174": 11.88,
+              "MT_175": 13.09,
+              "MT_176": 13.16,
+              "MT_180": 13.54,
+              "MT_182": 13.09,
+              "MT_183": 13.3,
+              "MT_187": 12.06,
+              "MT_188": 11.49,
+              "MT_189": 13.14,
+              "MT_190": 13.05
+            }
+          },
+          "active": {
+            "min_delta_pp": 11.49,
+            "max_delta_pp": 14.16,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 13.7,
+              "MT_156": 13.23,
+              "MT_158": 13.14,
+              "MT_163": 13.59,
+              "MT_166": 13.11,
+              "MT_168": 13.09,
+              "MT_169": 14.16,
+              "MT_171": 13.09,
+              "MT_172": 13.14,
+              "MT_174": 11.88,
+              "MT_175": 13.09,
+              "MT_176": 13.16,
+              "MT_180": 13.54,
+              "MT_182": 13.09,
+              "MT_183": 13.3,
+              "MT_187": 12.06,
+              "MT_188": 11.49,
+              "MT_189": 13.14,
+              "MT_190": 13.05
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1265,
+            "FP": 1177,
+            "FN": 7159
+          },
+          "B": {
+            "TP": 476,
+            "FP": 434,
+            "FN": 7948
+          }
+        },
+        "cost": {
+          "dFN": -789,
+          "dFP": 743,
+          "break_even_r": 0.942
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_+C1+C2",
+        "B": "SAITS_+C1",
+        "Micro_diff_pp": 11.97,
+        "CI95_pp": [
+          9.92,
+          14.0
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          1.15,
+          14.84,
+          19.92
+        ],
+        "station_win_tie_loss": [
+          10,
+          9,
+          0
+        ],
+        "station_win_rate": 0.5263,
+        "robust_win_ge2of3": 7,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 10.6,
+            "max_delta_pp": 14.03,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 13.8,
+              "MT_156": 12.94,
+              "MT_158": 13.1,
+              "MT_159": 13.04,
+              "MT_163": 13.56,
+              "MT_166": 13.08,
+              "MT_168": 13.05,
+              "MT_169": 14.03,
+              "MT_171": 13.05,
+              "MT_172": 13.11,
+              "MT_174": 10.6,
+              "MT_175": 13.05,
+              "MT_176": 13.39,
+              "MT_180": 13.5,
+              "MT_182": 13.05,
+              "MT_183": 13.26,
+              "MT_187": 13.19,
+              "MT_188": 11.59,
+              "MT_189": 13.1,
+              "MT_190": 13.0
+            }
+          },
+          "active": {
+            "min_delta_pp": 10.6,
+            "max_delta_pp": 14.03,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 13.8,
+              "MT_156": 12.94,
+              "MT_158": 13.1,
+              "MT_163": 13.56,
+              "MT_166": 13.08,
+              "MT_168": 13.05,
+              "MT_169": 14.03,
+              "MT_171": 13.05,
+              "MT_172": 13.11,
+              "MT_174": 10.6,
+              "MT_175": 13.05,
+              "MT_176": 13.39,
+              "MT_180": 13.5,
+              "MT_182": 13.05,
+              "MT_183": 13.26,
+              "MT_187": 13.19,
+              "MT_188": 11.59,
+              "MT_189": 13.1,
+              "MT_190": 13.0
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1199,
+            "FP": 1109,
+            "FN": 7225
+          },
+          "B": {
+            "TP": 429,
+            "FP": 371,
+            "FN": 7995
+          }
+        },
+        "cost": {
+          "dFN": -770,
+          "dFP": 738,
+          "break_even_r": 0.958
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_+C2",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": -0.3,
+        "CI95_pp": [
+          -1.81,
+          1.17
+        ],
+        "p_boot": 0.70765,
+        "seeds_A_gt_B": 1,
+        "seed_diffs_pp": [
+          -1.49,
+          -0.38,
+          0.98
+        ],
+        "station_win_tie_loss": [
+          6,
+          10,
+          3
+        ],
+        "station_win_rate": 0.3158,
+        "robust_win_ge2of3": 3,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -1.26,
+            "max_delta_pp": 1.83,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_187",
+                1.83
+              ]
+            ],
+            "deltas": {
+              "MT_124": -0.52,
+              "MT_156": -0.27,
+              "MT_158": -0.27,
+              "MT_159": -0.27,
+              "MT_163": -0.28,
+              "MT_166": -0.31,
+              "MT_168": -0.27,
+              "MT_169": -0.18,
+              "MT_171": -0.27,
+              "MT_172": -0.28,
+              "MT_174": -1.26,
+              "MT_175": -0.27,
+              "MT_176": -0.4,
+              "MT_180": -0.28,
+              "MT_182": -0.27,
+              "MT_183": -0.28,
+              "MT_187": 1.83,
+              "MT_188": -0.51,
+              "MT_189": -0.27,
+              "MT_190": -0.41
+            }
+          },
+          "active": {
+            "min_delta_pp": -1.26,
+            "max_delta_pp": 1.83,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_187",
+                1.83
+              ]
+            ],
+            "deltas": {
+              "MT_124": -0.52,
+              "MT_156": -0.27,
+              "MT_158": -0.27,
+              "MT_163": -0.28,
+              "MT_166": -0.31,
+              "MT_168": -0.27,
+              "MT_169": -0.18,
+              "MT_171": -0.27,
+              "MT_172": -0.28,
+              "MT_174": -1.26,
+              "MT_175": -0.27,
+              "MT_176": -0.4,
+              "MT_180": -0.28,
+              "MT_182": -0.27,
+              "MT_183": -0.28,
+              "MT_187": 1.83,
+              "MT_188": -0.51,
+              "MT_189": -0.27,
+              "MT_190": -0.41
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 461,
+            "FP": 403,
+            "FN": 7963
+          },
+          "B": {
+            "TP": 476,
+            "FP": 434,
+            "FN": 7948
+          }
+        },
+        "cost": {
+          "dFN": 15,
+          "dFP": -31,
+          "break_even_r": null
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_+C3",
+        "B": "SAITS_Vanilla",
+        "Micro_diff_pp": -1.56,
+        "CI95_pp": [
+          -2.83,
+          -0.34
+        ],
+        "p_boot": 0.01299,
+        "seeds_A_gt_B": 1,
+        "seed_diffs_pp": [
+          -4.61,
+          -4.39,
+          4.33
+        ],
+        "station_win_tie_loss": [
+          4,
+          12,
+          3
+        ],
+        "station_win_rate": 0.2105,
+        "robust_win_ge2of3": 2,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -2.04,
+            "max_delta_pp": 0.02,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_187",
+                0.02
+              ]
+            ],
+            "deltas": {
+              "MT_124": -1.7,
+              "MT_156": -2.04,
+              "MT_158": -1.44,
+              "MT_159": -1.44,
+              "MT_163": -1.5,
+              "MT_166": -1.47,
+              "MT_168": -1.44,
+              "MT_169": -1.45,
+              "MT_171": -1.44,
+              "MT_172": -1.45,
+              "MT_174": -1.08,
+              "MT_175": -1.44,
+              "MT_176": -1.56,
+              "MT_180": -1.49,
+              "MT_182": -1.44,
+              "MT_183": -1.46,
+              "MT_187": 0.02,
+              "MT_188": -1.76,
+              "MT_189": -1.44,
+              "MT_190": -1.44
+            }
+          },
+          "active": {
+            "min_delta_pp": -2.04,
+            "max_delta_pp": 0.02,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_187",
+                0.02
+              ]
+            ],
+            "deltas": {
+              "MT_124": -1.7,
+              "MT_156": -2.04,
+              "MT_158": -1.44,
+              "MT_163": -1.5,
+              "MT_166": -1.47,
+              "MT_168": -1.44,
+              "MT_169": -1.45,
+              "MT_171": -1.44,
+              "MT_172": -1.45,
+              "MT_174": -1.08,
+              "MT_175": -1.44,
+              "MT_176": -1.56,
+              "MT_180": -1.49,
+              "MT_182": -1.44,
+              "MT_183": -1.46,
+              "MT_187": 0.02,
+              "MT_188": -1.76,
+              "MT_189": -1.44,
+              "MT_190": -1.44
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 399,
+            "FP": 284,
+            "FN": 8025
+          },
+          "B": {
+            "TP": 476,
+            "FP": 434,
+            "FN": 7948
+          }
+        },
+        "cost": {
+          "dFN": 77,
+          "dFP": -150,
+          "break_even_r": null
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_Tuned_+C2",
+        "B": "SAITS_Tuned",
+        "Micro_diff_pp": -0.7,
+        "CI95_pp": [
+          -2.82,
+          1.52
+        ],
+        "p_boot": 0.52874,
+        "seeds_A_gt_B": 1,
+        "seed_diffs_pp": [
+          3.45,
+          -0.36,
+          -5.21
+        ],
+        "station_win_tie_loss": [
+          4,
+          10,
+          5
+        ],
+        "station_win_rate": 0.2105,
+        "robust_win_ge2of3": 3,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -4.53,
+            "max_delta_pp": 6.33,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_187",
+                6.33
+              ]
+            ],
+            "deltas": {
+              "MT_124": -1.23,
+              "MT_156": -4.53,
+              "MT_158": -1.03,
+              "MT_159": -1.02,
+              "MT_163": -1.05,
+              "MT_166": -1.0,
+              "MT_168": -1.03,
+              "MT_169": -1.09,
+              "MT_171": -1.03,
+              "MT_172": -1.0,
+              "MT_174": -1.13,
+              "MT_175": -1.03,
+              "MT_176": -1.0,
+              "MT_180": -1.05,
+              "MT_182": -1.03,
+              "MT_183": -1.04,
+              "MT_187": 6.33,
+              "MT_188": -3.48,
+              "MT_189": -1.03,
+              "MT_190": -1.02
+            }
+          },
+          "active": {
+            "min_delta_pp": -4.53,
+            "max_delta_pp": 6.33,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_187",
+                6.33
+              ]
+            ],
+            "deltas": {
+              "MT_124": -1.23,
+              "MT_156": -4.53,
+              "MT_158": -1.03,
+              "MT_163": -1.05,
+              "MT_166": -1.0,
+              "MT_168": -1.03,
+              "MT_169": -1.09,
+              "MT_171": -1.03,
+              "MT_172": -1.0,
+              "MT_174": -1.13,
+              "MT_175": -1.03,
+              "MT_176": -1.0,
+              "MT_180": -1.05,
+              "MT_182": -1.03,
+              "MT_183": -1.04,
+              "MT_187": 6.33,
+              "MT_188": -3.48,
+              "MT_189": -1.03,
+              "MT_190": -1.02
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1307,
+            "FP": 1216,
+            "FN": 7117
+          },
+          "B": {
+            "TP": 1388,
+            "FP": 1334,
+            "FN": 7036
+          }
+        },
+        "cost": {
+          "dFN": 81,
+          "dFP": -118,
+          "break_even_r": null
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_Tuned_+C3",
+        "B": "SAITS_Tuned",
+        "Micro_diff_pp": 1.97,
+        "CI95_pp": [
+          -0.23,
+          3.95
+        ],
+        "p_boot": 0.08096,
+        "seeds_A_gt_B": 1,
+        "seed_diffs_pp": [
+          -2.44,
+          8.54,
+          -0.2
+        ],
+        "station_win_tie_loss": [
+          8,
+          9,
+          2
+        ],
+        "station_win_rate": 0.4211,
+        "robust_win_ge2of3": 3,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -1.07,
+            "max_delta_pp": 9.7,
+            "n_flips": 2,
+            "flip_stations": [
+              [
+                "MT_156",
+                -1.07
+              ],
+              [
+                "MT_174",
+                -1.05
+              ]
+            ],
+            "deltas": {
+              "MT_124": 2.28,
+              "MT_156": -1.07,
+              "MT_158": 2.23,
+              "MT_159": 2.24,
+              "MT_163": 2.29,
+              "MT_166": 2.32,
+              "MT_168": 2.22,
+              "MT_169": 2.35,
+              "MT_171": 2.22,
+              "MT_172": 2.2,
+              "MT_174": -1.05,
+              "MT_175": 2.22,
+              "MT_176": 2.23,
+              "MT_180": 2.28,
+              "MT_182": 2.22,
+              "MT_183": 2.25,
+              "MT_187": 9.7,
+              "MT_188": 1.98,
+              "MT_189": 2.23,
+              "MT_190": 2.28
+            }
+          },
+          "active": {
+            "min_delta_pp": -1.07,
+            "max_delta_pp": 9.7,
+            "n_flips": 2,
+            "flip_stations": [
+              [
+                "MT_156",
+                -1.07
+              ],
+              [
+                "MT_174",
+                -1.05
+              ]
+            ],
+            "deltas": {
+              "MT_124": 2.28,
+              "MT_156": -1.07,
+              "MT_158": 2.23,
+              "MT_163": 2.29,
+              "MT_166": 2.32,
+              "MT_168": 2.22,
+              "MT_169": 2.35,
+              "MT_171": 2.22,
+              "MT_172": 2.2,
+              "MT_174": -1.05,
+              "MT_175": 2.22,
+              "MT_176": 2.23,
+              "MT_180": 2.28,
+              "MT_182": 2.22,
+              "MT_183": 2.25,
+              "MT_187": 9.7,
+              "MT_188": 1.98,
+              "MT_189": 2.23,
+              "MT_190": 2.28
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1550,
+            "FP": 1453,
+            "FN": 6874
+          },
+          "B": {
+            "TP": 1388,
+            "FP": 1334,
+            "FN": 7036
+          }
+        },
+        "cost": {
+          "dFN": -162,
+          "dFP": 119,
+          "break_even_r": 0.735
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "iTransformer_+C1+C2+C3",
+        "B": "iTransformer_Vanilla",
+        "Micro_diff_pp": 8.64,
+        "CI95_pp": [
+          7.26,
+          10.0
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          5.7,
+          9.53,
+          10.68
+        ],
+        "station_win_tie_loss": [
+          12,
+          6,
+          1
+        ],
+        "station_win_rate": 0.6316,
+        "robust_win_ge2of3": 8,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 7.17,
+            "max_delta_pp": 10.07,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 7.21,
+              "MT_156": 8.7,
+              "MT_158": 8.66,
+              "MT_159": 8.63,
+              "MT_163": 8.94,
+              "MT_166": 8.8,
+              "MT_168": 8.65,
+              "MT_169": 7.84,
+              "MT_171": 8.63,
+              "MT_172": 8.74,
+              "MT_174": 7.17,
+              "MT_175": 8.63,
+              "MT_176": 8.58,
+              "MT_180": 8.64,
+              "MT_182": 8.63,
+              "MT_183": 8.81,
+              "MT_187": 10.07,
+              "MT_188": 9.91,
+              "MT_189": 8.63,
+              "MT_190": 8.62
+            }
+          },
+          "active": {
+            "min_delta_pp": 7.17,
+            "max_delta_pp": 10.07,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 7.21,
+              "MT_156": 8.7,
+              "MT_158": 8.66,
+              "MT_163": 8.94,
+              "MT_166": 8.8,
+              "MT_168": 8.65,
+              "MT_169": 7.84,
+              "MT_171": 8.63,
+              "MT_172": 8.74,
+              "MT_174": 7.17,
+              "MT_175": 8.63,
+              "MT_176": 8.58,
+              "MT_180": 8.64,
+              "MT_182": 8.63,
+              "MT_183": 8.81,
+              "MT_187": 10.07,
+              "MT_188": 9.91,
+              "MT_189": 8.63,
+              "MT_190": 8.62
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 615,
+            "FP": 693,
+            "FN": 7809
+          },
+          "B": {
+            "TP": 176,
+            "FP": 168,
+            "FN": 8248
+          }
+        },
+        "cost": {
+          "dFN": -439,
+          "dFP": 525,
+          "break_even_r": 1.196
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "iTransformer_+C2",
+        "B": "iTransformer_Vanilla",
+        "Micro_diff_pp": 0.21,
+        "CI95_pp": [
+          -0.39,
+          0.81
+        ],
+        "p_boot": 0.47676,
+        "seeds_A_gt_B": 1,
+        "seed_diffs_pp": [
+          -0.16,
+          2.55,
+          -1.76
+        ],
+        "station_win_tie_loss": [
+          6,
+          8,
+          5
+        ],
+        "station_win_rate": 0.3158,
+        "robust_win_ge2of3": 3,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -0.16,
+            "max_delta_pp": 0.52,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_156",
+                -0.16
+              ]
+            ],
+            "deltas": {
+              "MT_124": 0.05,
+              "MT_156": -0.16,
+              "MT_158": 0.22,
+              "MT_159": 0.22,
+              "MT_163": 0.26,
+              "MT_166": 0.23,
+              "MT_168": 0.22,
+              "MT_169": 0.52,
+              "MT_171": 0.22,
+              "MT_172": 0.22,
+              "MT_174": 0.31,
+              "MT_175": 0.22,
+              "MT_176": 0.2,
+              "MT_180": 0.25,
+              "MT_182": 0.22,
+              "MT_183": 0.23,
+              "MT_187": 0.36,
+              "MT_188": 0.2,
+              "MT_189": 0.2,
+              "MT_190": 0.2
+            }
+          },
+          "active": {
+            "min_delta_pp": -0.16,
+            "max_delta_pp": 0.52,
+            "n_flips": 1,
+            "flip_stations": [
+              [
+                "MT_156",
+                -0.16
+              ]
+            ],
+            "deltas": {
+              "MT_124": 0.05,
+              "MT_156": -0.16,
+              "MT_158": 0.22,
+              "MT_163": 0.26,
+              "MT_166": 0.23,
+              "MT_168": 0.22,
+              "MT_169": 0.52,
+              "MT_171": 0.22,
+              "MT_172": 0.22,
+              "MT_174": 0.31,
+              "MT_175": 0.22,
+              "MT_176": 0.2,
+              "MT_180": 0.25,
+              "MT_182": 0.22,
+              "MT_183": 0.23,
+              "MT_187": 0.36,
+              "MT_188": 0.2,
+              "MT_189": 0.2,
+              "MT_190": 0.2
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 187,
+            "FP": 222,
+            "FN": 8237
+          },
+          "B": {
+            "TP": 176,
+            "FP": 168,
+            "FN": 8248
+          }
+        },
+        "cost": {
+          "dFN": -11,
+          "dFP": 54,
+          "break_even_r": 4.909
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "iTransformer_+C3",
+        "B": "iTransformer_Vanilla",
+        "Micro_diff_pp": 0.08,
+        "CI95_pp": [
+          -0.55,
+          0.7
+        ],
+        "p_boot": 0.76962,
+        "seeds_A_gt_B": 1,
+        "seed_diffs_pp": [
+          -0.78,
+          2.84,
+          -1.83
+        ],
+        "station_win_tie_loss": [
+          5,
+          9,
+          5
+        ],
+        "station_win_rate": 0.2632,
+        "robust_win_ge2of3": 4,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": -0.22,
+            "max_delta_pp": 0.37,
+            "n_flips": 2,
+            "flip_stations": [
+              [
+                "MT_156",
+                -0.22
+              ],
+              [
+                "MT_187",
+                -0.2
+              ]
+            ],
+            "deltas": {
+              "MT_124": 0.17,
+              "MT_156": -0.22,
+              "MT_158": 0.08,
+              "MT_159": 0.08,
+              "MT_163": 0.06,
+              "MT_166": 0.09,
+              "MT_168": 0.08,
+              "MT_169": 0.37,
+              "MT_171": 0.08,
+              "MT_172": 0.08,
+              "MT_174": 0.17,
+              "MT_175": 0.08,
+              "MT_176": 0.04,
+              "MT_180": 0.15,
+              "MT_182": 0.08,
+              "MT_183": 0.08,
+              "MT_187": -0.2,
+              "MT_188": 0.17,
+              "MT_189": 0.08,
+              "MT_190": 0.06
+            }
+          },
+          "active": {
+            "min_delta_pp": -0.22,
+            "max_delta_pp": 0.37,
+            "n_flips": 2,
+            "flip_stations": [
+              [
+                "MT_156",
+                -0.22
+              ],
+              [
+                "MT_187",
+                -0.2
+              ]
+            ],
+            "deltas": {
+              "MT_124": 0.17,
+              "MT_156": -0.22,
+              "MT_158": 0.08,
+              "MT_163": 0.06,
+              "MT_166": 0.09,
+              "MT_168": 0.08,
+              "MT_169": 0.37,
+              "MT_171": 0.08,
+              "MT_172": 0.08,
+              "MT_174": 0.17,
+              "MT_175": 0.08,
+              "MT_176": 0.04,
+              "MT_180": 0.15,
+              "MT_182": 0.08,
+              "MT_183": 0.08,
+              "MT_187": -0.2,
+              "MT_188": 0.17,
+              "MT_189": 0.08,
+              "MT_190": 0.06
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 180,
+            "FP": 184,
+            "FN": 8244
+          },
+          "B": {
+            "TP": 176,
+            "FP": 168,
+            "FN": 8248
+          }
+        },
+        "cost": {
+          "dFN": -4,
+          "dFP": 16,
+          "break_even_r": 4.0
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_+C1+C2",
+        "B": "SAITS_+C2",
+        "Micro_diff_pp": 11.37,
+        "CI95_pp": [
+          9.4,
+          13.25
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          1.07,
+          12.4,
+          20.63
+        ],
+        "station_win_tie_loss": [
+          9,
+          9,
+          1
+        ],
+        "station_win_rate": 0.4737,
+        "robust_win_ge2of3": 7,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 9.06,
+            "max_delta_pp": 13.35,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 13.2,
+              "MT_156": 12.8,
+              "MT_158": 12.47,
+              "MT_159": 12.42,
+              "MT_163": 12.91,
+              "MT_166": 12.47,
+              "MT_168": 12.42,
+              "MT_169": 13.35,
+              "MT_171": 12.42,
+              "MT_172": 12.48,
+              "MT_174": 12.28,
+              "MT_175": 12.42,
+              "MT_176": 12.6,
+              "MT_180": 12.85,
+              "MT_182": 12.43,
+              "MT_183": 12.63,
+              "MT_187": 9.06,
+              "MT_188": 11.2,
+              "MT_189": 12.47,
+              "MT_190": 12.51
+            }
+          },
+          "active": {
+            "min_delta_pp": 9.06,
+            "max_delta_pp": 13.35,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 13.2,
+              "MT_156": 12.8,
+              "MT_158": 12.47,
+              "MT_163": 12.91,
+              "MT_166": 12.47,
+              "MT_168": 12.42,
+              "MT_169": 13.35,
+              "MT_171": 12.42,
+              "MT_172": 12.48,
+              "MT_174": 12.28,
+              "MT_175": 12.42,
+              "MT_176": 12.6,
+              "MT_180": 12.85,
+              "MT_182": 12.43,
+              "MT_183": 12.63,
+              "MT_187": 9.06,
+              "MT_188": 11.2,
+              "MT_189": 12.47,
+              "MT_190": 12.51
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1199,
+            "FP": 1109,
+            "FN": 7225
+          },
+          "B": {
+            "TP": 461,
+            "FP": 403,
+            "FN": 7963
+          }
+        },
+        "cost": {
+          "dFN": -738,
+          "dFP": 706,
+          "break_even_r": 0.957
+        }
+      },
+      {
+        "dataset": "Electricity",
+        "A": "SAITS_+C1+C2",
+        "B": "SAITS_+C1",
+        "Micro_diff_pp": 11.97,
+        "CI95_pp": [
+          9.92,
+          14.0
+        ],
+        "p_boot": 0.001,
+        "seeds_A_gt_B": 3,
+        "seed_diffs_pp": [
+          1.15,
+          14.84,
+          19.92
+        ],
+        "station_win_tie_loss": [
+          10,
+          9,
+          0
+        ],
+        "station_win_rate": 0.5263,
+        "robust_win_ge2of3": 7,
+        "LOSO": {
+          "all": {
+            "min_delta_pp": 10.6,
+            "max_delta_pp": 14.03,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 13.8,
+              "MT_156": 12.94,
+              "MT_158": 13.1,
+              "MT_159": 13.04,
+              "MT_163": 13.56,
+              "MT_166": 13.08,
+              "MT_168": 13.05,
+              "MT_169": 14.03,
+              "MT_171": 13.05,
+              "MT_172": 13.11,
+              "MT_174": 10.6,
+              "MT_175": 13.05,
+              "MT_176": 13.39,
+              "MT_180": 13.5,
+              "MT_182": 13.05,
+              "MT_183": 13.26,
+              "MT_187": 13.19,
+              "MT_188": 11.59,
+              "MT_189": 13.1,
+              "MT_190": 13.0
+            }
+          },
+          "active": {
+            "min_delta_pp": 10.6,
+            "max_delta_pp": 14.03,
+            "n_flips": 0,
+            "flip_stations": [],
+            "deltas": {
+              "MT_124": 13.8,
+              "MT_156": 12.94,
+              "MT_158": 13.1,
+              "MT_163": 13.56,
+              "MT_166": 13.08,
+              "MT_168": 13.05,
+              "MT_169": 14.03,
+              "MT_171": 13.05,
+              "MT_172": 13.11,
+              "MT_174": 10.6,
+              "MT_175": 13.05,
+              "MT_176": 13.39,
+              "MT_180": 13.5,
+              "MT_182": 13.05,
+              "MT_183": 13.26,
+              "MT_187": 13.19,
+              "MT_188": 11.59,
+              "MT_189": 13.1,
+              "MT_190": 13.0
+            }
+          }
+        },
+        "counts": {
+          "A": {
+            "TP": 1199,
+            "FP": 1109,
+            "FN": 7225
+          },
+          "B": {
+            "TP": 429,
+            "FP": 371,
+            "FN": 7995
+          }
+        },
+        "cost": {
+          "dFN": -770,
+          "dFP": 738,
+          "break_even_r": 0.958
+        }
+      }
+    ]
+  },
+  "rank_correlations_baselines": {
+    "BeijingAir": {
+      "MAE_vs_MicroF1": {
+        "spearman_rho": -0.9,
+        "spearman_p": 0.00094,
+        "kendall_tau": -0.7778,
+        "kendall_p": 0.00243
+      },
+      "MAE_vs_PeakBias": {
+        "spearman_rho": -0.6667,
+        "spearman_p": 0.04987,
+        "kendall_tau": -0.5556,
+        "kendall_p": 0.04462
+      },
+      "PeakBias_vs_MicroF1": {
+        "spearman_rho": 0.9,
+        "spearman_p": 0.00094,
+        "kendall_tau": 0.7778,
+        "kendall_p": 0.00243
+      },
+      "models": [
+        "Mean",
+        "LOCF",
+        "Linear",
+        "KNN",
+        "HistGradientBoosting",
+        "SAITS_Vanilla",
+        "iTransformer_Vanilla",
+        "ImputeFormer",
+        "StemGNN"
+      ]
+    },
+    "Electricity": {
+      "MAE_vs_MicroF1": {
+        "spearman_rho": -0.3431,
+        "spearman_p": 0.36603,
+        "kendall_tau": -0.3099,
+        "kendall_p": 0.24886
+      },
+      "MAE_vs_PeakBias": {
+        "spearman_rho": -0.15,
+        "spearman_p": 0.70009,
+        "kendall_tau": -0.2222,
+        "kendall_p": 0.47671
+      },
+      "PeakBias_vs_MicroF1": {
+        "spearman_rho": 0.8285,
+        "spearman_p": 0.0058,
+        "kendall_tau": 0.648,
+        "kendall_p": 0.01591
+      },
+      "models": [
+        "Mean",
+        "LOCF",
+        "Linear",
+        "KNN",
+        "HistGradientBoosting",
+        "SAITS_Vanilla",
+        "iTransformer_Vanilla",
+        "ImputeFormer_Tuned",
+        "StemGNN_Tuned"
+      ]
+    }
+  },
+  "strict57_vs_legacy48_beijing": [
+    {
+      "model": "HistGradientBoosting",
+      "strict57_MicroF1": 0.646,
+      "legacy48_MicroF1": 0.5929,
+      "delta_MicroF1_pp": 5.31,
+      "strict57_PeakBias": -96.15,
+      "legacy48_PeakBias": -101.2,
+      "strict57_MAE": 21.45,
+      "legacy48_MAE": 21.74
+    },
+    {
+      "model": "ImputeFormer",
+      "strict57_MicroF1": 0.3704,
+      "legacy48_MicroF1": 0.3066,
+      "delta_MicroF1_pp": 6.38,
+      "strict57_PeakBias": -157.13,
+      "legacy48_PeakBias": -157.61,
+      "strict57_MAE": 36.82,
+      "legacy48_MAE": 37.1
+    },
+    {
+      "model": "KNN",
+      "strict57_MicroF1": 0.1839,
+      "legacy48_MicroF1": 0.1572,
+      "delta_MicroF1_pp": 2.66,
+      "strict57_PeakBias": -232.28,
+      "legacy48_PeakBias": -223.7,
+      "strict57_MAE": 30.68,
+      "legacy48_MAE": 29.12
+    },
+    {
+      "model": "LOCF",
+      "strict57_MicroF1": 0.5675,
+      "legacy48_MicroF1": 0.574,
+      "delta_MicroF1_pp": -0.65,
+      "strict57_PeakBias": -64.68,
+      "legacy48_PeakBias": -54.73,
+      "strict57_MAE": 36.24,
+      "legacy48_MAE": 36.05
+    },
+    {
+      "model": "Linear",
+      "strict57_MicroF1": 0.7033,
+      "legacy48_MicroF1": 0.6895,
+      "delta_MicroF1_pp": 1.38,
+      "strict57_PeakBias": -45.36,
+      "legacy48_PeakBias": -43.19,
+      "strict57_MAE": 24.3,
+      "legacy48_MAE": 23.46
+    },
+    {
+      "model": "Mean",
+      "strict57_MicroF1": 0.0,
+      "legacy48_MicroF1": 0.0,
+      "delta_MicroF1_pp": 0.0,
+      "strict57_PeakBias": -263.58,
+      "legacy48_PeakBias": -253.44,
+      "strict57_MAE": 60.0,
+      "legacy48_MAE": 58.92
+    },
+    {
+      "model": "SAITS_+C1",
+      "strict57_MicroF1": 0.8026,
+      "legacy48_MicroF1": 0.779,
+      "delta_MicroF1_pp": 2.36,
+      "strict57_PeakBias": -38.75,
+      "legacy48_PeakBias": -41.4,
+      "strict57_MAE": 16.04,
+      "legacy48_MAE": 15.91
+    },
+    {
+      "model": "SAITS_+C1+C2",
+      "strict57_MicroF1": 0.8041,
+      "legacy48_MicroF1": 0.7805,
+      "delta_MicroF1_pp": 2.36,
+      "strict57_PeakBias": -35.52,
+      "legacy48_PeakBias": -38.81,
+      "strict57_MAE": 16.05,
+      "legacy48_MAE": 15.96
+    },
+    {
+      "model": "SAITS_+C1+C2+C3",
+      "strict57_MicroF1": 0.79,
+      "legacy48_MicroF1": 0.7811,
+      "delta_MicroF1_pp": 0.89,
+      "strict57_PeakBias": -22.66,
+      "legacy48_PeakBias": -27.05,
+      "strict57_MAE": 16.25,
+      "legacy48_MAE": 15.93
+    },
+    {
+      "model": "SAITS_+C1+C3",
+      "strict57_MicroF1": 0.7958,
+      "legacy48_MicroF1": 0.7798,
+      "delta_MicroF1_pp": 1.59,
+      "strict57_PeakBias": -28.27,
+      "legacy48_PeakBias": -32.15,
+      "strict57_MAE": 16.1,
+      "legacy48_MAE": 15.95
+    },
+    {
+      "model": "SAITS_Vanilla",
+      "strict57_MicroF1": 0.7508,
+      "legacy48_MicroF1": 0.6923,
+      "delta_MicroF1_pp": 5.86,
+      "strict57_PeakBias": -64.68,
+      "legacy48_PeakBias": -72.16,
+      "strict57_MAE": 18.4,
+      "legacy48_MAE": 18.79
+    },
+    {
+      "model": "StemGNN",
+      "strict57_MicroF1": 0.4613,
+      "legacy48_MicroF1": 0.3917,
+      "delta_MicroF1_pp": 6.96,
+      "strict57_PeakBias": -131.64,
+      "legacy48_PeakBias": -133.78,
+      "strict57_MAE": 30.57,
+      "legacy48_MAE": 30.92
+    },
+    {
+      "model": "iTransformer_+C1+C2+C3",
+      "strict57_MicroF1": 0.2775,
+      "legacy48_MicroF1": 0.1761,
+      "delta_MicroF1_pp": 10.14,
+      "strict57_PeakBias": -178.09,
+      "legacy48_PeakBias": -177.02,
+      "strict57_MAE": 41.03,
+      "legacy48_MAE": 40.48
+    },
+    {
+      "model": "iTransformer_Vanilla",
+      "strict57_MicroF1": 0.0472,
+      "legacy48_MicroF1": 0.0496,
+      "delta_MicroF1_pp": -0.24,
+      "strict57_PeakBias": -220.22,
+      "legacy48_PeakBias": -213.52,
+      "strict57_MAE": 50.7,
+      "legacy48_MAE": 50.08
+    }
+  ],
+  "primary_tables": {
+    "BeijingAir": [
+      {
+        "dataset": "BeijingAir",
+        "model": "HistGradientBoosting",
+        "MicroF1": 0.646,
+        "F1_std": 0.0545,
+        "Precision": 0.7985,
+        "Recall": 0.5442,
+        "FPR": 0.0069,
+        "MAE": 21.45,
+        "PeakBias": -96.15,
+        "MacroF1": 0.6159,
+        "Worst20F1": 0.5005,
+        "Worst1_station": "Huairou",
+        "Worst1_F1": 0.4451,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 2544,
+        "FP": 644,
+        "FN": 2195
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "ImputeFormer",
+        "MicroF1": 0.3704,
+        "F1_std": 0.0541,
+        "Precision": 0.9268,
+        "Recall": 0.2329,
+        "FPR": 0.001,
+        "MAE": 36.82,
+        "PeakBias": -157.13,
+        "MacroF1": 0.3385,
+        "Worst20F1": 0.2123,
+        "Worst1_station": "Dingling",
+        "Worst1_F1": 0.1875,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 1091,
+        "FP": 91,
+        "FN": 3648
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "KNN",
+        "MicroF1": 0.1839,
+        "F1_std": 0.0293,
+        "Precision": 0.6186,
+        "Recall": 0.1085,
+        "FPR": 0.0035,
+        "MAE": 30.68,
+        "PeakBias": -232.28,
+        "MacroF1": 0.1806,
+        "Worst20F1": 0.1145,
+        "Worst1_station": "Huairou",
+        "Worst1_F1": 0.0636,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 522,
+        "FP": 332,
+        "FN": 4217
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "LOCF",
+        "MicroF1": 0.5675,
+        "F1_std": 0.0408,
+        "Precision": 0.5528,
+        "Recall": 0.5867,
+        "FPR": 0.0244,
+        "MAE": 36.24,
+        "PeakBias": -64.68,
+        "MacroF1": 0.5356,
+        "Worst20F1": 0.3757,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.3379,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 2755,
+        "FP": 2291,
+        "FN": 1984
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "Linear",
+        "MicroF1": 0.7033,
+        "F1_std": 0.0252,
+        "Precision": 0.7181,
+        "Recall": 0.6899,
+        "FPR": 0.0139,
+        "MAE": 24.3,
+        "PeakBias": -45.36,
+        "MacroF1": 0.6862,
+        "Worst20F1": 0.5971,
+        "Worst1_station": "Dingling",
+        "Worst1_F1": 0.5649,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 3258,
+        "FP": 1304,
+        "FN": 1481
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "Mean",
+        "MicroF1": 0.0,
+        "F1_std": 0.0,
+        "Precision": NaN,
+        "Recall": 0.0,
+        "FPR": 0.0,
+        "MAE": 60.0,
+        "PeakBias": -263.58,
+        "MacroF1": 0.0,
+        "Worst20F1": 0.0,
+        "Worst1_station": "Aotizhongxin",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 12,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 4739
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "SAITS_+C1",
+        "MicroF1": 0.8026,
+        "F1_std": 0.016,
+        "Precision": 0.7789,
+        "Recall": 0.8289,
+        "FPR": 0.0121,
+        "MAE": 16.04,
+        "PeakBias": -38.75,
+        "MacroF1": 0.7757,
+        "Worst20F1": 0.6416,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.5854,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 3927,
+        "FP": 1138,
+        "FN": 812
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "SAITS_+C1+C2",
+        "MicroF1": 0.8041,
+        "F1_std": 0.0178,
+        "Precision": 0.7835,
+        "Recall": 0.8276,
+        "FPR": 0.0116,
+        "MAE": 16.05,
+        "PeakBias": -35.52,
+        "MacroF1": 0.7774,
+        "Worst20F1": 0.6406,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.5875,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 3906,
+        "FP": 1089,
+        "FN": 833
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "SAITS_+C1+C2+C3",
+        "MicroF1": 0.79,
+        "F1_std": 0.0296,
+        "Precision": 0.7357,
+        "Recall": 0.8547,
+        "FPR": 0.0162,
+        "MAE": 16.25,
+        "PeakBias": -22.66,
+        "MacroF1": 0.7588,
+        "Worst20F1": 0.6028,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.5496,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 4051,
+        "FP": 1517,
+        "FN": 688
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "SAITS_+C1+C3",
+        "MicroF1": 0.7958,
+        "F1_std": 0.01,
+        "Precision": 0.7471,
+        "Recall": 0.8513,
+        "FPR": 0.0146,
+        "MAE": 16.1,
+        "PeakBias": -28.27,
+        "MacroF1": 0.7721,
+        "Worst20F1": 0.6514,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.5948,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 4030,
+        "FP": 1371,
+        "FN": 709
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "SAITS_+C2",
+        "MicroF1": 0.779,
+        "F1_std": 0.0277,
+        "Precision": 0.8305,
+        "Recall": 0.734,
+        "FPR": 0.0076,
+        "MAE": 17.36,
+        "PeakBias": -53.57,
+        "MacroF1": 0.7379,
+        "Worst20F1": 0.5627,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.5255,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 3460,
+        "FP": 715,
+        "FN": 1279
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "SAITS_+C3",
+        "MicroF1": 0.7719,
+        "F1_std": 0.0352,
+        "Precision": 0.8393,
+        "Recall": 0.7189,
+        "FPR": 0.0072,
+        "MAE": 18.16,
+        "PeakBias": -55.9,
+        "MacroF1": 0.727,
+        "Worst20F1": 0.541,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.4715,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 3383,
+        "FP": 672,
+        "FN": 1356
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "SAITS_Vanilla",
+        "MicroF1": 0.7508,
+        "F1_std": 0.0471,
+        "Precision": 0.8626,
+        "Recall": 0.6691,
+        "FPR": 0.0056,
+        "MAE": 18.4,
+        "PeakBias": -64.68,
+        "MacroF1": 0.7003,
+        "Worst20F1": 0.4876,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.4653,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 3140,
+        "FP": 523,
+        "FN": 1599
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "StemGNN",
+        "MicroF1": 0.4613,
+        "F1_std": 0.069,
+        "Precision": 0.9654,
+        "Recall": 0.3051,
+        "FPR": 0.0006,
+        "MAE": 30.57,
+        "PeakBias": -131.64,
+        "MacroF1": 0.4127,
+        "Worst20F1": 0.2057,
+        "Worst1_station": "Huairou",
+        "Worst1_F1": 0.1732,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 1433,
+        "FP": 52,
+        "FN": 3306
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "iTransformer_+C1",
+        "MicroF1": 0.2822,
+        "F1_std": 0.1022,
+        "Precision": 0.8033,
+        "Recall": 0.1756,
+        "FPR": 0.0023,
+        "MAE": 41.48,
+        "PeakBias": -179.9,
+        "MacroF1": 0.2829,
+        "Worst20F1": 0.1757,
+        "Worst1_station": "Huairou",
+        "Worst1_F1": 0.1,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 862,
+        "FP": 219,
+        "FN": 3877
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "iTransformer_+C1+C2",
+        "MicroF1": 0.2726,
+        "F1_std": 0.0738,
+        "Precision": 0.8374,
+        "Recall": 0.1648,
+        "FPR": 0.0016,
+        "MAE": 41.16,
+        "PeakBias": -178.98,
+        "MacroF1": 0.2745,
+        "Worst20F1": 0.1783,
+        "Worst1_station": "Shunyi",
+        "Worst1_F1": 0.1657,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 797,
+        "FP": 154,
+        "FN": 3942
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "iTransformer_+C1+C2+C3",
+        "MicroF1": 0.2775,
+        "F1_std": 0.0753,
+        "Precision": 0.832,
+        "Recall": 0.1686,
+        "FPR": 0.0017,
+        "MAE": 41.03,
+        "PeakBias": -178.09,
+        "MacroF1": 0.2793,
+        "Worst20F1": 0.1825,
+        "Worst1_station": "Shunyi",
+        "Worst1_F1": 0.1725,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 816,
+        "FP": 163,
+        "FN": 3923
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "iTransformer_+C1+C3",
+        "MicroF1": 0.2892,
+        "F1_std": 0.102,
+        "Precision": 0.8153,
+        "Recall": 0.1798,
+        "FPR": 0.0022,
+        "MAE": 41.48,
+        "PeakBias": -178.62,
+        "MacroF1": 0.2877,
+        "Worst20F1": 0.1854,
+        "Worst1_station": "Huairou",
+        "Worst1_F1": 0.1097,
+        "ZeroF1_stations_active": 0,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 882,
+        "FP": 202,
+        "FN": 3857
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "iTransformer_+C2",
+        "MicroF1": 0.0484,
+        "F1_std": 0.0126,
+        "Precision": 0.9484,
+        "Recall": 0.0248,
+        "FPR": 0.0001,
+        "MAE": 50.76,
+        "PeakBias": -220.4,
+        "MacroF1": 0.0402,
+        "Worst20F1": 0.0072,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 1,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 115,
+        "FP": 7,
+        "FN": 4624
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "iTransformer_+C3",
+        "MicroF1": 0.0398,
+        "F1_std": 0.0139,
+        "Precision": 0.946,
+        "Recall": 0.0204,
+        "FPR": 0.0001,
+        "MAE": 50.83,
+        "PeakBias": -222.75,
+        "MacroF1": 0.0321,
+        "Worst20F1": 0.0032,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 2,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 93,
+        "FP": 6,
+        "FN": 4646
+      },
+      {
+        "dataset": "BeijingAir",
+        "model": "iTransformer_Vanilla",
+        "MicroF1": 0.0472,
+        "F1_std": 0.0073,
+        "Precision": 0.9531,
+        "Recall": 0.0242,
+        "FPR": 0.0001,
+        "MAE": 50.7,
+        "PeakBias": -220.22,
+        "MacroF1": 0.039,
+        "Worst20F1": 0.0032,
+        "Worst1_station": "Changping",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 2,
+        "N_active": 12,
+        "N_excluded": 0,
+        "TP": 113,
+        "FP": 6,
+        "FN": 4626
+      }
+    ],
+    "Electricity": [
+      {
+        "dataset": "Electricity",
+        "model": "HistGradientBoosting",
+        "MicroF1": 0.1565,
+        "F1_std": 0.0267,
+        "Precision": 0.5496,
+        "Recall": 0.0913,
+        "FPR": 0.0039,
+        "MAE": 41.96,
+        "PeakBias": -81.43,
+        "MacroF1": 0.0537,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 11,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 770,
+        "FP": 625,
+        "FN": 7654
+      },
+      {
+        "dataset": "Electricity",
+        "model": "ImputeFormer",
+        "MicroF1": 0.0,
+        "F1_std": 0.0,
+        "Precision": NaN,
+        "Recall": 0.0,
+        "FPR": 0.0,
+        "MAE": 47.31,
+        "PeakBias": -78.65,
+        "MacroF1": 0.0,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_124",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 19,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 8424
+      },
+      {
+        "dataset": "Electricity",
+        "model": "ImputeFormer_Tuned",
+        "MicroF1": 0.0002,
+        "F1_std": 0.0004,
+        "Precision": 1.0,
+        "Recall": 0.0001,
+        "FPR": 0.0,
+        "MAE": 46.96,
+        "PeakBias": -76.35,
+        "MacroF1": 0.0002,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_124",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 18,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1,
+        "FP": 0,
+        "FN": 8423
+      },
+      {
+        "dataset": "Electricity",
+        "model": "KNN",
+        "MicroF1": 0.2976,
+        "F1_std": 0.007,
+        "Precision": 0.4834,
+        "Recall": 0.2151,
+        "FPR": 0.0122,
+        "MAE": 37.57,
+        "PeakBias": -75.74,
+        "MacroF1": 0.1398,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_163",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 6,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1812,
+        "FP": 1941,
+        "FN": 6612
+      },
+      {
+        "dataset": "Electricity",
+        "model": "LOCF",
+        "MicroF1": 0.2821,
+        "F1_std": 0.0253,
+        "Precision": 0.2696,
+        "Recall": 0.2977,
+        "FPR": 0.0425,
+        "MAE": 73.35,
+        "PeakBias": -64.68,
+        "MacroF1": 0.1589,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_168",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 5,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 2505,
+        "FP": 6771,
+        "FN": 5919
+      },
+      {
+        "dataset": "Electricity",
+        "model": "Linear",
+        "MicroF1": 0.2819,
+        "F1_std": 0.0315,
+        "Precision": 0.3525,
+        "Recall": 0.2362,
+        "FPR": 0.0228,
+        "MAE": 60.16,
+        "PeakBias": -51.69,
+        "MacroF1": 0.1737,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_168",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 5,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1988,
+        "FP": 3640,
+        "FN": 6436
+      },
+      {
+        "dataset": "Electricity",
+        "model": "Mean",
+        "MicroF1": 0.0,
+        "F1_std": 0.0,
+        "Precision": NaN,
+        "Recall": 0.0,
+        "FPR": 0.0,
+        "MAE": 65.64,
+        "PeakBias": -123.07,
+        "MacroF1": 0.0,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_124",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 19,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 8424
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_+C1",
+        "MicroF1": 0.0926,
+        "F1_std": 0.0272,
+        "Precision": 0.5414,
+        "Recall": 0.051,
+        "FPR": 0.0023,
+        "MAE": 45.18,
+        "PeakBias": -81.37,
+        "MacroF1": 0.0262,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_156",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 14,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 429,
+        "FP": 371,
+        "FN": 7995
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_+C1+C2",
+        "MicroF1": 0.2123,
+        "F1_std": 0.1238,
+        "Precision": 0.5185,
+        "Recall": 0.1428,
+        "FPR": 0.007,
+        "MAE": 46.32,
+        "PeakBias": -74.71,
+        "MacroF1": 0.0917,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 9,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1199,
+        "FP": 1109,
+        "FN": 7225
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_+C1+C2+C3",
+        "MicroF1": 0.2216,
+        "F1_std": 0.1222,
+        "Precision": 0.5221,
+        "Recall": 0.1506,
+        "FPR": 0.0074,
+        "MAE": 46.29,
+        "PeakBias": -74.11,
+        "MacroF1": 0.0954,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 9,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1265,
+        "FP": 1177,
+        "FN": 7159
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_+C1+C3",
+        "MicroF1": 0.1025,
+        "F1_std": 0.0303,
+        "Precision": 0.5531,
+        "Recall": 0.0569,
+        "FPR": 0.0025,
+        "MAE": 45.21,
+        "PeakBias": -80.74,
+        "MacroF1": 0.0295,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 13,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 479,
+        "FP": 393,
+        "FN": 7945
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_+C2",
+        "MicroF1": 0.0987,
+        "F1_std": 0.0288,
+        "Precision": 0.5412,
+        "Recall": 0.0547,
+        "FPR": 0.0025,
+        "MAE": 46.13,
+        "PeakBias": -80.21,
+        "MacroF1": 0.0581,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 11,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 461,
+        "FP": 403,
+        "FN": 7963
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_+C3",
+        "MicroF1": 0.0861,
+        "F1_std": 0.056,
+        "Precision": 0.5799,
+        "Recall": 0.0476,
+        "FPR": 0.0018,
+        "MAE": 45.96,
+        "PeakBias": -84.04,
+        "MacroF1": 0.0277,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 13,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 399,
+        "FP": 284,
+        "FN": 8025
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_Tuned",
+        "MicroF1": 0.245,
+        "F1_std": 0.0695,
+        "Precision": 0.5204,
+        "Recall": 0.1652,
+        "FPR": 0.0084,
+        "MAE": 41.19,
+        "PeakBias": -80.03,
+        "MacroF1": 0.0727,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_124",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 11,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1388,
+        "FP": 1334,
+        "FN": 7036
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_Tuned_+C2",
+        "MicroF1": 0.238,
+        "F1_std": 0.0267,
+        "Precision": 0.5228,
+        "Recall": 0.1553,
+        "FPR": 0.0076,
+        "MAE": 40.39,
+        "PeakBias": -74.23,
+        "MacroF1": 0.0735,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 11,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1307,
+        "FP": 1216,
+        "FN": 7117
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_Tuned_+C3",
+        "MicroF1": 0.2647,
+        "F1_std": 0.0917,
+        "Precision": 0.5162,
+        "Recall": 0.1842,
+        "FPR": 0.0091,
+        "MAE": 41.45,
+        "PeakBias": -76.74,
+        "MacroF1": 0.0925,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 10,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1550,
+        "FP": 1453,
+        "FN": 6874
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_Tuned_+CS-PeakPlug",
+        "MicroF1": 0.3212,
+        "F1_std": 0.0297,
+        "Precision": 0.5141,
+        "Recall": 0.2346,
+        "FPR": 0.0118,
+        "MAE": 40.78,
+        "PeakBias": -72.41,
+        "MacroF1": 0.0883,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 11,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 1975,
+        "FP": 1882,
+        "FN": 6449
+      },
+      {
+        "dataset": "Electricity",
+        "model": "SAITS_Vanilla",
+        "MicroF1": 0.1017,
+        "F1_std": 0.0208,
+        "Precision": 0.5222,
+        "Recall": 0.0565,
+        "FPR": 0.0027,
+        "MAE": 45.53,
+        "PeakBias": -84.02,
+        "MacroF1": 0.0297,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 12,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 476,
+        "FP": 434,
+        "FN": 7948
+      },
+      {
+        "dataset": "Electricity",
+        "model": "StemGNN",
+        "MicroF1": 0.007,
+        "F1_std": 0.0076,
+        "Precision": 0.0335,
+        "Recall": 0.004,
+        "FPR": 0.0052,
+        "MAE": 73.98,
+        "PeakBias": -121.73,
+        "MacroF1": 0.0067,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_124",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 14,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 34,
+        "FP": 832,
+        "FN": 8390
+      },
+      {
+        "dataset": "Electricity",
+        "model": "StemGNN_Tuned",
+        "MicroF1": 0.0,
+        "F1_std": 0.0,
+        "Precision": NaN,
+        "Recall": 0.0,
+        "FPR": 0.0,
+        "MAE": 67.01,
+        "PeakBias": -124.33,
+        "MacroF1": 0.0,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_124",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 19,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 8424
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_+C1",
+        "MicroF1": 0.1534,
+        "F1_std": 0.0089,
+        "Precision": 0.4265,
+        "Recall": 0.0937,
+        "FPR": 0.0068,
+        "MAE": 44.99,
+        "PeakBias": -63.41,
+        "MacroF1": 0.0907,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_168",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 5,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 789,
+        "FP": 1082,
+        "FN": 7635
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_+C1+C2",
+        "MicroF1": 0.121,
+        "F1_std": 0.0215,
+        "Precision": 0.4706,
+        "Recall": 0.0697,
+        "FPR": 0.0042,
+        "MAE": 44.95,
+        "PeakBias": -67.49,
+        "MacroF1": 0.0736,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_168",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 6,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 586,
+        "FP": 667,
+        "FN": 7838
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_+C1+C2+C3",
+        "MicroF1": 0.1263,
+        "F1_std": 0.021,
+        "Precision": 0.4729,
+        "Recall": 0.0731,
+        "FPR": 0.0043,
+        "MAE": 44.95,
+        "PeakBias": -67.09,
+        "MacroF1": 0.0769,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_168",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 6,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 615,
+        "FP": 693,
+        "FN": 7809
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_+C1+C3",
+        "MicroF1": 0.1583,
+        "F1_std": 0.01,
+        "Precision": 0.4275,
+        "Recall": 0.0973,
+        "FPR": 0.007,
+        "MAE": 44.87,
+        "PeakBias": -63.02,
+        "MacroF1": 0.0934,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_168",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 5,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 819,
+        "FP": 1109,
+        "FN": 7605
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_+C2",
+        "MicroF1": 0.042,
+        "F1_std": 0.0147,
+        "Precision": 0.4746,
+        "Recall": 0.0221,
+        "FPR": 0.0014,
+        "MAE": 48.38,
+        "PeakBias": -81.96,
+        "MacroF1": 0.0295,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 8,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 187,
+        "FP": 222,
+        "FN": 8237
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_+C3",
+        "MicroF1": 0.0407,
+        "F1_std": 0.0132,
+        "Precision": 0.5183,
+        "Recall": 0.0213,
+        "FPR": 0.0012,
+        "MAE": 48.98,
+        "PeakBias": -84.27,
+        "MacroF1": 0.0257,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 9,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 180,
+        "FP": 184,
+        "FN": 8244
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_Tuned",
+        "MicroF1": 0.0399,
+        "F1_std": 0.019,
+        "Precision": 0.5244,
+        "Recall": 0.0209,
+        "FPR": 0.0011,
+        "MAE": 49.22,
+        "PeakBias": -86.82,
+        "MacroF1": 0.0205,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 10,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 176,
+        "FP": 168,
+        "FN": 8248
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_Tuned_+CS-PeakPlug",
+        "MicroF1": 0.1263,
+        "F1_std": 0.021,
+        "Precision": 0.4729,
+        "Recall": 0.0731,
+        "FPR": 0.0043,
+        "MAE": 44.95,
+        "PeakBias": -67.09,
+        "MacroF1": 0.0769,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_168",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 6,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 615,
+        "FP": 693,
+        "FN": 7809
+      },
+      {
+        "dataset": "Electricity",
+        "model": "iTransformer_Vanilla",
+        "MicroF1": 0.0399,
+        "F1_std": 0.019,
+        "Precision": 0.5244,
+        "Recall": 0.0209,
+        "FPR": 0.0011,
+        "MAE": 49.22,
+        "PeakBias": -86.82,
+        "MacroF1": 0.0205,
+        "Worst20F1": 0.0,
+        "Worst1_station": "MT_158",
+        "Worst1_F1": 0.0,
+        "ZeroF1_stations_active": 10,
+        "N_active": 19,
+        "N_excluded": 1,
+        "TP": 176,
+        "FP": 168,
+        "FN": 8248
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+﻿dataset,spearman_rho,spearman_p,kendall_tau,kendall_p
+BeijingAir,-0.9,0.00094,-0.7778,0.00243
+BeijingAir,-0.6667,0.04987,-0.5556,0.04462
+BeijingAir,0.9,0.00094,0.7778,0.00243
+Electricity,-0.3431,0.36603,-0.3099,0.24886
+Electricity,-0.15,0.70009,-0.2222,0.47671
+Electricity,0.8285,0.0058,0.648,0.01591

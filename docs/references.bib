@@ -1,0 +1,253 @@
+% ============================================================================
+% refs.bib — 极值/峰值保留时序插补项目核心参考库（DSH 建库，2026-12-22）
+% 说明：所有条目均已用 arXiv / Crossref / 期刊页面核验元数据；
+%       详请见 20261222_极值插补查新_DSH复核.md §2。
+%       投稿前请用 citation-audit 再全量核验一次。
+% ============================================================================
+
+% ------------------------- 核心基准与基线 -------------------------
+
+@misc{du2024tsibench,
+  title        = {{TSI-Bench}: Benchmarking Time Series Imputation},
+  author       = {Du, Wenjie and Wang, Jun and Qian, Linglong and Yang, Yiyuan and Ibrahim, Zina and Liu, Fanxing and Wang, Zepu and Liu, Haoxin and Zhao, Zhiyuan and Zhou, Yingjie and Wang, Wenjia and Ding, Kaize and Liang, Yuxuan and Prakash, B. Aditya and Wen, Qingsong},
+  year         = {2024},
+  eprint       = {2406.12747},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  doi          = {10.48550/arXiv.2406.12747},
+  url          = {https://arxiv.org/abs/2406.12747}
+}
+
+@article{du2023saits,
+  title        = {{SAITS}: Self-attention-based imputation for time series},
+  author       = {Du, Wenjie and C{\^o}t{\'e}, David and Liu, Yan},
+  journal      = {Expert Systems with Applications},
+  volume       = {219},
+  pages        = {119619},
+  year         = {2023},
+  doi          = {10.1016/j.eswa.2023.119619}
+}
+
+@inproceedings{liu2024itransformer,
+  title        = {{iTransformer}: Inverted Transformers Are Effective for Time Series Forecasting},
+  author       = {Liu, Yong and Hu, Tengge and Zhang, Haoran and Wu, Haixu and Wang, Shiyu and Ma, Lintao and Long, Mingsheng},
+  booktitle    = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year         = {2024},
+  url          = {https://arxiv.org/abs/2310.06625}
+}
+
+@inproceedings{tashiro2021csdi,
+  title        = {{CSDI}: Conditional Score-based Diffusion Models for Probabilistic Time Series Imputation},
+  author       = {Tashiro, Yusuke and Song, Jiaming and Song, Yang and Ermon, Stefano},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {34},
+  pages        = {24804--24816},
+  year         = {2021},
+  doi          = {10.48550/arXiv.2107.03502},
+  url          = {https://arxiv.org/abs/2107.03502}
+}
+
+@inproceedings{cao2018brits,
+  title        = {{BRITS}: Bidirectional Recurrent Imputation for Time Series},
+  author       = {Cao, Wei and Wang, Dong and Li, Jian and Zhou, Hao and Li, Lei and Li, Yitan},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {31},
+  year         = {2018}
+}
+
+% ------------------------- 极值/极端事件相关工作 -------------------------
+
+@inproceedings{ding2019evl,
+  title        = {Modeling Extreme Events in Time Series Prediction},
+  author       = {Ding, Daizong and Zhang, Mi and Pan, Xudong and Yang, Min and He, Xiangnan},
+  booktitle    = {Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining (KDD)},
+  year         = {2019},
+  doi          = {10.1145/3292500.3330896}
+}
+
+@article{zhang2021gevl,
+  title        = {Enhancing Time Series Predictors with Generalized Extreme Value Loss},
+  author       = {Zhang, Mi and Ding, Daizong and Pan, Xudong and Yang, Min},
+  journal      = {IEEE Transactions on Knowledge and Data Engineering},
+  year         = {2021},
+  doi          = {10.1109/TKDE.2021.3108831},
+  url          = {https://doi.org/10.1109/TKDE.2021.3108831},
+  note         = {Early access, 2021}
+}
+
+@inproceedings{jiang2026e4gen,
+  title        = {{E4GEN}: Event-level Explainable Extreme-Enhanced Time-series Generation},
+  author       = {Jiang, Lin and Yu, Dahai and Li, Ximiao and Wang, Guang},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year         = {2026},
+  note         = {Accepted by NeurIPS 2026; arXiv:2606.01634v3},
+  doi          = {10.48550/arXiv.2606.01634},
+  url          = {https://arxiv.org/abs/2606.01634}
+}
+
+% ------------------------- 评测与工具生态 -------------------------
+
+@misc{qian2025beyond,
+  title        = {Beyond Random Missingness: Clinically Rethinking for Healthcare Time Series Imputation},
+  author       = {Qian, Linglong and Yang, Yiyuan and Du, Wenjie and Wang, Jun and Dobson, Richard and Ibrahim, Zina},
+  year         = {2025},
+  eprint       = {2405.17508},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  doi          = {10.48550/arXiv.2405.17508},
+  url          = {https://arxiv.org/abs/2405.17508}
+}
+
+@article{giesa2026benchmarking,
+  title        = {Benchmarking imputation methods on real-world clinical time series with simulated spatio-temporal missingness},
+  author       = {Giesa, Niklas and Zhumagambetov, Rustam and Sekutowicz, Maria and Piper, Sophie K. and Sikora, Victor and Balzer, Felix and Haufe, Stefan and Boie, Sebastian D.},
+  journal      = {Nature Communications},
+  volume       = {17},
+  number       = {1},
+  pages        = {10491},
+  year         = {2026},
+  doi          = {10.1038/s41467-026-77303-8},
+  url          = {https://www.nature.com/articles/s41467-026-77303-8}
+}
+
+@article{chen2023imdiffusion,
+  title        = {{ImDiffusion}: Imputed Diffusion Models for Multivariate Time Series Anomaly Detection},
+  author       = {Chen, Yuhang and Zhang, Chaoyun and Ma, Minghua and Liu, Yudong and Ding, Ruomeng and Li, Bowen and He, Shilin and Rajmohan, Saravan and Lin, Qingwei and Zhang, Dongmei},
+  journal      = {Proceedings of the VLDB Endowment},
+  volume       = {17},
+  number       = {3},
+  pages        = {359--372},
+  year         = {2023},
+  doi          = {10.14778/3632093.3632101}
+}
+
+@misc{du2023pypots,
+  title        = {{PyPOTS}: A Python Toolkit for Machine Learning on Partially-Observed Time Series},
+  author       = {Du, Wenjie and Yang, Yiyuan and Qian, Linglong and Wang, Jun and Wen, Qingsong},
+  year         = {2023},
+  eprint       = {2305.18811},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  doi          = {10.48550/arXiv.2305.18811},
+  url          = {https://arxiv.org/abs/2305.18811}
+}
+
+@misc{nater2025imputegap,
+  title        = {{ImputeGAP}: A Comprehensive Library for Time Series Imputation},
+  author       = {Nater, Quentin and Khayati, Mourad and Pasquier, Jacques},
+  year         = {2025},
+  eprint       = {2503.15250},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  doi          = {10.48550/arXiv.2503.15250},
+  url          = {https://arxiv.org/abs/2503.15250}
+}
+
+% ------------------------- 数据集与数据源 -------------------------
+
+@misc{zhang2017beijingair,
+  title        = {Beijing Multi-Site Air Quality},
+  author       = {Zhang, Shuyi and Guo, Bin and Dong, Anlan and He, Jing and Xu, Ziping and Chen, Song Xi},
+  howpublished = {UCI Machine Learning Repository},
+  year         = {2017},
+  doi          = {10.24432/C5RK5G},
+  url          = {https://doi.org/10.24432/C5RK5G}
+}
+
+@article{zhang2017cautionary,
+  title        = {Cautionary tales on air-quality improvement in Beijing},
+  author       = {Zhang, Shuyi and Guo, Bin and Dong, Anlan and He, Jing and Xu, Ziping and Chen, Song Xi},
+  journal      = {Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences},
+  volume       = {473},
+  number       = {2205},
+  pages        = {20170457},
+  year         = {2017},
+  doi          = {10.1098/rspa.2017.0457}
+}
+
+% ------------------------- Additional datasets / tools -------------------------
+
+@misc{trindade2015electricity,
+  title        = {Electricity Load Diagrams 2011-2014},
+  author       = {Trindade, Artur},
+  howpublished = {UCI Machine Learning Repository},
+  year         = {2015},
+  note         = {Dataset ID 321. Hourly aggregation used in this work}
+}
+
+@misc{du2022tsdb,
+  title        = {{TSDB}: A Python Toolbox Loading 173 Public Time Series Datasets},
+  author       = {Du, Wenjie},
+  howpublished = {GitHub repository \url{https://github.com/WenjieDu/TSDB}},
+  year         = {2022}
+}
+
+% ------------------------- Spatiotemporal / graph imputation -------------------------
+
+@inproceedings{cini2022grin,
+  title        = {Filling the Gaps: Multivariate Time Series Imputation by Graph Neural Networks},
+  author       = {Cini, Andrea and Marisca, Ivan and Alippi, Cesare},
+  booktitle    = {International Conference on Learning Representations (ICLR)},
+  year         = {2022},
+  eprint       = {2108.00298},
+  archivePrefix= {arXiv},
+  doi          = {10.48550/arXiv.2108.00298},
+  url          = {https://arxiv.org/abs/2108.00298}
+}
+
+@inproceedings{marisca2022spin,
+  title        = {Learning to Reconstruct Missing Data from Spatiotemporal Graphs with Sparse Observations},
+  author       = {Marisca, Ivan and Cini, Andrea and Alippi, Cesare},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year         = {2022},
+  eprint       = {2205.13479},
+  archivePrefix= {arXiv},
+  doi          = {10.48550/arXiv.2205.13479},
+  url          = {https://arxiv.org/abs/2205.13479}
+}
+
+@inproceedings{nie2024imputeformer,
+  title        = {{ImputeFormer}: Low Rankness-Induced Transformers for Generalizable Spatiotemporal Imputation},
+  author       = {Nie, Tong and Qin, Guoyang and Ma, Wei and Mei, Yuewen and Sun, Jian},
+  booktitle    = {Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
+  pages        = {2260--2271},
+  year         = {2024},
+  doi          = {10.1145/3637528.3671751},
+  url          = {https://doi.org/10.1145/3637528.3671751}
+}
+
+@inproceedings{cao2020stemgnn,
+  title        = {Spectral Temporal Graph Neural Network for Multivariate Time-series Forecasting},
+  author       = {Cao, Defu and Wang, Yujing and Duan, Juanyong and Zhang, Ce and Zhu, Xia and Huang, Congrui and Tong, Yunhai and Xu, Bixiong and Bai, Jing and Tong, Jie and Zhang, Qi},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {33},
+  year         = {2020},
+  eprint       = {2103.07719},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2103.07719}
+}
+
+% ------------------------- Site-level reliability / metric aggregation -------------------------
+
+@inproceedings{sagawa2020groupdro,
+  title        = {Distributionally Robust Neural Networks for Group Shifts: On the Importance of Regularization for Worst-Case Generalization},
+  author       = {Sagawa, Shiori and Koh, Pang Wei and Hashimoto, Tatsunori B. and Liang, Percy},
+  booktitle    = {International Conference on Learning Representations (ICLR)},
+  year         = {2020},
+  eprint       = {1911.08731},
+  archivePrefix= {arXiv},
+  doi          = {10.48550/arXiv.1911.08731},
+  url          = {https://arxiv.org/abs/1911.08731}
+}
+
+@article{sokolova2009systematic,
+  title        = {A Systematic Analysis of Performance Measures for Classification Tasks},
+  author       = {Sokolova, Marina and Lapalme, Guy},
+  journal      = {Information Processing \& Management},
+  volume       = {45},
+  number       = {4},
+  pages        = {427--437},
+  year         = {2009},
+  doi          = {10.1016/j.ipm.2009.03.002},
+  url          = {https://doi.org/10.1016/j.ipm.2009.03.002}
+}
