@@ -122,6 +122,8 @@ def compute(df, thr):
         ms, ws = [], []
         for seed in SEEDS:
             sub = g[(g["model"] == m) & (g["seed"] == seed)]
+            # per-seed active sites only: require true peaks in this seed (TP+FN>0)
+            sub = sub[(sub["tp"] + sub["fn"]) > 0]
             vals = sub["F1"].to_numpy(dtype=float)
             vals = vals[np.isfinite(vals)]
             k = max(1, math.ceil(0.2 * len(vals))) if len(vals) else 0

@@ -74,10 +74,25 @@ def test_dashboard_standalone_pipeline():
     print("[PASS] Standalone dashboard/app.py pipeline verified on dashboard/demo.csv.")
 
 
+def test_p0_unified_and_val_selection():
+    p0 = pd.read_csv(RESULTS_DIR / "v4_audited" / "20261226_p0_unified_primary.csv")
+    el_p95 = p0[(p0["dataset"] == "Electricity") & (p0["threshold"] == "P95")].set_index("model")
+    assert abs(float(el_p95.loc["KNN", "MacroF1"]) - 0.1413) < 1e-3, "Electricity P95 KNN MacroF1 mismatch"
+    assert abs(float(el_p95.loc["SAITS_Tuned_+CS-PeakPlug", "MacroF1"]) - 0.0890) < 1e-3, "Electricity P95 Tuned+Plug MacroF1 mismatch"
+
+    vs = pd.read_csv(RESULTS_DIR / "v5_selection" / "20261225_val_selection_summary.csv")
+    assert len(vs) == 24, f"Expected 24 val-selection summary rows, got {len(vs)}"
+    bj_mcar = vs[(vs["dataset"] == "BeijingAir") & (vs["threshold"] == "P95") & (vs["selection_criterion"] == "Val_MCAR_MAE")].iloc[0]
+    bj_r3 = vs[(vs["dataset"] == "BeijingAir") & (vs["threshold"] == "P95") & (vs["selection_criterion"] == "Val_R3_MAE")].iloc[0]
+    assert float(bj_r3["test_MicroF1_mean"]) - float(bj_mcar["test_MicroF1_mean"]) > 0.09
+    print("[PASS] P0 unified Layer-3 (P95/P90 active-site Macro-F1) & 24-row validation-selection tables verified.")
+
+
 def main():
     test_plugin_sha()
     test_mask_protocol_assertions()
     test_audited_results_match_raw()
+    test_p0_unified_and_val_selection()
     test_dashboard_standalone_pipeline()
     print("\nALL PEAKGUARD-TS REPOSITORY CHECKS PASSED.")
 
