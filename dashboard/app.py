@@ -212,11 +212,12 @@ def load_benchmark_tables(use_strict_v4: bool = True):
     return {
         "mb_raw": mb_raw,
         "meta": meta,
-        "v4_primary": _maybe_csv(RES_V4 / "20261225_v4_primary_table.csv"),
-        "v4_site_f1": _maybe_csv(RES_V4 / "20261225_v4_site_station_f1.csv"),
+        "v4_primary": _maybe_csv(RES_V4 / "20261226_p0_unified_primary.csv") or _maybe_csv(RES_V4 / "20261225_v4_primary_table.csv"),
+        "v4_site_f1": _maybe_csv(RES_V4 / "20261226_p0_unified_site_f1.csv") or _maybe_csv(RES_V4 / "20261225_v4_site_station_f1.csv"),
         "v4_strict_vs_legacy": _maybe_csv(RES_V4 / "20261225_v4_strict_vs_legacy.csv"),
         "knn_sens": _maybe_csv(RES_EL / "20261224_knn_k_sensitivity.csv"),
         "hpo_grid": _maybe_csv(RES_EL / "20261224_fairness_hpo_grid.csv"),
+        "val_sel": _maybe_csv(RESULTS_DIR / "v5_selection" / "20261225_val_selection_summary.csv"),
     }
 
 
@@ -387,19 +388,28 @@ def main():
 
     with tab5:
         if bundle["v4_primary"] is not None:
-            p_sub = bundle["v4_primary"][bundle["v4_primary"]["dataset"] == dataset].sort_values("MicroF1", ascending=False)
-            st.subheader(f"Layer-3 Site-Level Reliability ({dataset} / R3 / P95 / L∈{{12,24}})")
-            st.dataframe(
-                p_sub[["model", "MicroF1", "MacroF1", "Worst20F1", "Worst1_station", "Worst1_F1", "ZeroF1_stations_active", "N_active", "MAE", "PeakBias"]],
-                use_container_width=True, hide_index=True,
-            )
+            p_df = bundle["v4_primary"]
+            th_sel = threshold if ("threshold" in p_df.columns and threshold in p_df["threshold"].unique()) else "P95"
+            p_sub = p_df[(p_df["dataset"] == dataset) & (p_df["threshold"] == th_sel)] if "threshold" in p_df.columns else p_df[p_df["dataset"] == dataset]
+            p_sub = p_sub.sort_values("MicroF1", ascending=False)
+            st.subheader(f"Layer-3 Site-Level Reliability (Unified Per-Seed Mean: {dataset} / R3 / {th_sel})")
+            show_cols = [c for c in ["model", "MicroF1", "MacroF1", "Worst20F1", "Worst1_station", "Worst1_F1", "ZeroF1_stations_active", "N_active", "MAE", "PeakBias"] if c in p_sub.columns]
+            st.dataframe(p_sub[show_cols], use_container_width=True, hide_index=True)
             if bundle["v4_site_f1"] is not None:
-                sf = bundle["v4_site_f1"][bundle["v4_site_f1"]["dataset"] == dataset]
+                sf_all = bundle["v4_site_f1"]
+                sf = sf_all[(sf_all["dataset"] == dataset) & (sf_all["threshold"] == th_sel)] if "threshold" in sf_all.columns else sf_all[sf_all["dataset"] == dataset]
+                val_col = "F1_mean_over_seeds" if "F1_mean_over_seeds" in sf.columns else "F1"
                 avail_m = sorted(sf["model"].unique().tolist())
                 def_m = ["SAITS_+C1+C2", "SAITS_Vanilla", "Linear"] if dataset == "BeijingAir" else ["SAITS_Tuned_+CS-PeakPlug", "KNN", "Linear"]
                 pick_m = st.multiselect("Per-Site F1 Comparison Models", avail_m, default=[m for m in def_m if m in avail_m])
                 if pick_m:
-                    st.bar_chart(sf[sf["model"].isin(pick_m)].pivot(index="station", columns="model", values="F1"))
+                    st.bar_chart(sf[sf["model"].isin(pick_m)].pivot(index="station", columns="model", values=val_col))
+
+        if bundle.get("val_sel") is not None:
+            st.divider()
+            st.subheader("Validation Model-Selection Criteria Comparison (Blind Test R3)")
+            vs = bundle["val_sel"]
+            st.dataframe(vs[vs["dataset"] == dataset], use_container_width=True, hide_index=True)
 
         st.divider()
         st.subheader("Offline Alerting Linear Cost Analysis: Cost = C_FN × FN + C_FP × FP")
