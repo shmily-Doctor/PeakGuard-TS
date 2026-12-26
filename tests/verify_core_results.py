@@ -88,11 +88,29 @@ def test_p0_unified_and_val_selection():
     print("[PASS] P0 unified Layer-3 (P95/P90 active-site Macro-F1) & 24-row validation-selection tables verified.")
 
 
+def test_p1_v030_results():
+    p1_dir = RESULTS_DIR / "v6_p1"
+    cells = pd.read_csv(p1_dir / "20261226_p1a_5x10_cells.csv")
+    decomp = pd.read_csv(p1_dir / "20261226_p1a_variance_decomp.csv")
+    assert len(cells) == 1320 and len(decomp) == 144, f"Unexpected P1-A shapes: {len(cells)}, {len(decomp)}"
+
+    emp = pd.read_csv(p1_dir / "20261226_p1b_beijing_empirical_summary.csv")
+    assert len(emp) == 80, f"Unexpected P1-B summary rows: {len(emp)}"
+
+    coh = pd.read_csv(p1_dir / "20261226_p1c_electricity_cohorts_summary.csv")
+    e60 = coh[(coh["cohort"] == "Expanded_60_1_60") & (coh["threshold"] == "P95")].set_index("model")
+    assert abs(float(e60.loc["KNN", "MicroF1"]) - 0.3083) < 1e-3
+    assert abs(float(e60.loc["KNN", "MacroF1"]) - 0.1888) < 1e-3
+    assert abs(float(e60.loc["SAITS_Tuned_+CS-PeakPlug", "MicroF1"]) - 0.2244) < 1e-3
+    print("[PASS] P1 (v0.3.0) 5x10 variance decomp, Beijing empirical outages, and Electricity 60-client cohorts verified.")
+
+
 def main():
     test_plugin_sha()
     test_mask_protocol_assertions()
     test_audited_results_match_raw()
     test_p0_unified_and_val_selection()
+    test_p1_v030_results()
     test_dashboard_standalone_pipeline()
     print("\nALL PEAKGUARD-TS REPOSITORY CHECKS PASSED.")
 

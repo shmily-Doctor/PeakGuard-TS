@@ -1,0 +1,20 @@
+{
+  "train_natural_missing_rate": 0.02091,
+  "total_natural_runs": 1800,
+  "n_runs_ge4h": 262,
+  "run_ge4h_median": 6.0,
+  "run_ge4h_mean": 12.66,
+  "run_ge4h_p90": 24.0,
+  "run_ge4h_frac_gt24h": 0.0992,
+  "multi_site_hours_ge2": 841,
+  "multi_site_k_counts": {
+    "2": 637,
+    "3": 101,
+    "4": 40,
+    "5": 7,
+    "6": 6,
+    "8": 2,
+    "11": 2,
+    "12": 46
+  }
+}

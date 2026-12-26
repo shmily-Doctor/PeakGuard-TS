@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-26 12:49:23",
+  "cs_peak_plug_sha256": "6c4afadf5030055f20e5660fe99fe7b82f44ffc4938d91ab81b79a72df769f72",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch_version": "2.14.1+cu130",
+  "pypots_version": "2.1",
+  "sklearn_version": "1.10.0",
+  "train_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "mask_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "empirical_mask_seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010
+  ],
+  "runtime_sec": 529.27
+}
